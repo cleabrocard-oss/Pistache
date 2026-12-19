@@ -342,3 +342,22 @@ html:not(.anim) .hand{position:static;display:block;padding:1rem 0}
 .manif .orn text{font:700 14.5px "Montserrat",sans-serif;letter-spacing:.22em;fill:var(--vert-f)}
 @media(max-width:860px){.manif .orn{display:none}}
 html{overflow-x:clip}
+
+/* ===== Pages séparées ===== */
+#nav ul a[aria-current]{box-shadow:inset 0 -2px 0 currentColor}
+#nav ul a.pill[aria-current]{box-shadow:none;background:var(--vert-f)}
+body.sub main>section:first-child{padding-top:clamp(7rem,14vw,11rem)}
+.carte:first-child,.gal:first-child,.infos:first-child{min-height:100svh}
+.next{background:var(--creme);color:var(--vert-f);padding:clamp(4rem,9vw,8rem) var(--pad);text-align:center;position:relative;border-top:2px solid rgba(63,76,42,.12)}
+.next h2{font-weight:800;text-transform:uppercase;letter-spacing:-.04em;line-height:.9;font-size:clamp(2.4rem,7vw,6rem);margin:1rem 0 2rem}
+.next .btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn.ghost-d{background:transparent;color:var(--vert-f);box-shadow:inset 0 0 0 1.5px var(--vert-f)}
+.btn.ghost-d::before{background:var(--vert-f)}
+.btn.ghost-d:hover{color:var(--creme)}
+.more{background:var(--vert-f);color:var(--creme);padding:clamp(4rem,9vw,8rem) var(--pad)}
+.more-links{margin-top:1.5rem;border-top:1.5px solid rgba(245,235,221,.25)}
+.more-a{display:flex;justify-content:space-between;align-items:center;padding:clamp(1rem,2.4vw,1.8rem) 0;border-bottom:1.5px solid rgba(245,235,221,.25);font-weight:800;text-transform:uppercase;letter-spacing:-.03em;font-size:clamp(2rem,7vw,5.5rem);line-height:1;transition:padding .5s var(--ease),color .4s}
+.more-a i{font-style:normal;color:var(--sable);transition:transform .5s var(--ease)}
+.more-a:hover{padding-left:1.2rem;color:var(--sable)}
+.more-a:hover i{transform:translateX(-.6rem)}
+body.sub main>.story:first-child{padding-top:0}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notre pâte – Pistache, La Jarrie</title>
+<meta name="description" content="Pétrie, reposée, garnie, cuite : découvrez la fabrication de la pâte Pistache, pizzeria à La Jarrie.">
+<meta name="theme-color" content="#6B7F4B">
+<meta property="og:title" content="Notre pâte – Pistache, La Jarrie">
+<meta property="og:description" content="Des pizzas faites avec amour, sur place ou à emporter. 12 rue de la Providence, La Jarrie.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')</script>
+</head>
+<body class="sub">
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<div class="pv" id="pv" aria-hidden="true"><div></div></div>
+
+<header id="nav" data-theme="dark">
+  <a class="logo" href="index.html" aria-label="Pistache, accueil"><img class="c" src="assets/marque-creme.svg" alt="Pistache" width="108" height="32"><img class="v" src="assets/marque-vert.svg" alt="" width="108" height="32"></a>
+  <ul>
+    <li><a href="pate.html" aria-current="page">Notre pâte</a></li>
+    <li><a href="carte.html">La carte</a></li>
+    <li><a href="galerie.html">Galerie</a></li>
+    <li><a class="pill" href="infos.html">Nous trouver</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+
+<nav id="mm" aria-label="Menu mobile">
+  <ul><li><a class="big" href="pate.html"><span>Notre pâte</span></a></li><li><a class="big" href="carte.html"><span>La carte</span></a></li><li><a class="big" href="galerie.html"><span>Galerie</span></a></li><li><a class="big" href="infos.html"><span>Nous trouver</span></a></li></ul>
+  <p class="foot">12, rue de la Providence<br>17220 La Jarrie</p>
+</nav>
+
+<main>
+<!-- ============ RÉCIT DE LA PÂTE ============ -->
+<section class="story" id="pate" data-nav="dark">
+  <div class="story-in">
+    <div class="story-txt">
+      <span class="kicker">Notre pâte, en quatre gestes</span>
+      <div class="stk">
+        <article class="st"><span class="num">01</span><h2>On pétrit</h2><p>De la farine choisie, de l'eau, du sel et un peu de levain. Rien d'autre. Les mains font le reste.</p></article>
+        <article class="st"><span class="num">02</span><h2>On patiente</h2><p>La pâte se repose longuement. C'est elle qui donne une croûte légère, alvéolée, facile à digérer.</p></article>
+        <article class="st"><span class="num">03</span><h2>On garnit</h2><p>Une sauce tomate maison, de la mozzarella fondante, du basilic frais. Puis la générosité.</p></article>
+        <article class="st"><span class="num">04</span><h2>On cuit</h2><p>Une cuisson vive, une croûte dorée, croustillante dehors et moelleuse dedans. Servez chaud.</p></article>
+      </div>
+      <div class="prog"><i></i></div>
+    </div>
+    <div class="story-vis" id="storyVis"><div class="timer" id="timer">0 h</div></div>
+  </div>
+</section>
+
+<section class="next" data-nav="light"><span class="kicker">La suite</span><h2>Et maintenant,<br>on goûte&nbsp;?</h2><div class="btns"><a class="btn mag" href="carte.html"><span>Voir la carte</span></a><a class="btn ghost-d mag" href="infos.html"><span>Nous trouver</span></a></div></section>
+</main>
+
+<footer data-nav="dark">
+  <div class="damier sombre"></div>
+  <div class="f-top">
+    <div><h4>Pistache</h4><p>Pizzas à emporter<br>12, rue de la Providence<br>17220 La Jarrie</p></div>
+    <div><h4>Explorer</h4><p><a href="pate.html">Notre pâte</a><br><a href="carte.html">La carte</a><br><a href="galerie.html">Galerie</a></p></div>
+    <div><h4>Passer commande</h4><p>Sur place ou à emporter.<br><a href="infos.html">Voir les horaires</a></p></div>
+  </div>
+  <div class="f-logo"><img src="assets/logo-creme.svg" alt="Pistache, pizzas à emporter" width="1500" height="747" loading="lazy"></div>
+  <div class="f-bar"><span>© 2026 Pistache · Tous droits réservés</span><span class="script">Des pizzas faites avec amour.</span><a href="#haut" data-t>Retour en haut ↑</a></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
