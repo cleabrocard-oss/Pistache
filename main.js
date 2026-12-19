@@ -129,20 +129,22 @@
 
   /* ---------- Construction du DOM ---------- */
   const split = (str, cls) => [...str].map(c => c === ' ' ? ' ' : `<span class="l"><span>${c}</span></span>`).join('');
-  $('#heroPizza>div').innerHTML = pizzaSVG(HERO, 'h');
-  $('#signPizza>div').innerHTML = pizzaSVG(MENU[11].o, 's');
+  const has = s => !!$(s);
+  const home = has('.hero');
+  if (has('#heroPizza>div')) $('#heroPizza>div').innerHTML = pizzaSVG(HERO, 'h');
+  if (has('#signPizza>div')) $('#signPizza>div').innerHTML = pizzaSVG(MENU[11].o, 's');
 
   // titres en mots masqués
-  ['carteH', 'galH'].forEach(id => { const e = $('#' + id); e.innerHTML = e.textContent.split(' ').map(w => `<span class="wi">${w}</span>`).join(' '); });
+  ['carteH', 'galH'].forEach(id => { const e = $('#' + id); if (!e) return; e.innerHTML = e.textContent.split(' ').map(w => `<span class="wi">${w}</span>`).join(' '); });
 
   // bandeau
   const words = ['Pizzas à emporter', 'Pâte maison', 'Sur place & à emporter', 'Généreuse', 'Conviviale', 'La Jarrie'];
   const seq = words.map(w => `<span>${w}</span>`).join('');
-  $('#mq').innerHTML = seq + seq + seq + seq;
+  if (has('#mq')) $('#mq').innerHTML = seq + seq + seq + seq;
 
   // manifeste en mots
   const mf = $('#manif');
-  mf.innerHTML = mf.textContent.split(' ').map(w => { const k = w.toLowerCase().replace(/[^a-zàâçéèêëîïôûùüÿœ]/g, ''); return `<span class="w${/^(pâte|générosité|partager)$/.test(k) ? ' hot' : ''}">${w}</span>`; }).join(' ');
+  if (mf) mf.innerHTML = mf.textContent.split(' ').map(w => { const k = w.toLowerCase().replace(/[^a-zàâçéèêëîïôûùüÿœ]/g, ''); return `<span class="w${/^(pâte|générosité|partager)$/.test(k) ? ' hot' : ''}">${w}</span>`; }).join(' ');
 
   // carte
   let idx = 0, html = '';
@@ -152,13 +154,13 @@
     items.forEach(m => { idx++; m.i = idx - 1; html += `<div class="row" data-i="${m.i}"><span class="idx">${String(idx).padStart(2, '0')}</span><span class="mini"></span><span class="nm">${m.n}</span><span class="ing">${m.d}</span><span class="pr">${m.p}<small>€</small></span></div>`; });
     html += '</div>';
   });
-  $('#menuList').innerHTML = html;
+  if (has('#menuList')) $('#menuList').innerHTML = html;
   const mobile = matchMedia('(max-width:860px)').matches;
-  if (mobile) $$('.row').forEach(r => { const m = MENU[+r.dataset.i]; $('.mini', r).innerHTML = pizzaSVG(m.o, 'm' + m.i); });
+  if (mobile && has('#menuList')) $$('.row').forEach(r => { const m = MENU[+r.dataset.i]; $('.mini', r).innerHTML = pizzaSVG(m.o, 'm' + m.i); });
 
   // galerie : illustrations en affiche, remplacées par vos photos si elles existent
   const POSTERS = [['pizza-1.jpg', 'Margherita', 'translate(22 22) scale(.89)', MENU[0].o], ['pizza-2.jpg', 'Diavola', 'translate(30 30) scale(.85)', MENU[2].o], ['pizza-3.jpg', 'La Pistache', 'translate(30 30) scale(.85)', MENU[11].o], ['pizza-4.jpg', 'Végétarienne', 'translate(26 26) scale(.87)', MENU[5].o]];
-  $('#gal').innerHTML = POSTERS.map(([f, n, tf, o], i) => { const p = pizzaParts(o, 'g' + i); return `<figure class="ph"><div class="in"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${p.defs}<g transform="${tf}">${bodyOf(p)}</g></svg><img src="images/${f}" alt="${n}" loading="lazy" onerror="this.remove()"></div><figcaption>${n}</figcaption></figure>`; }).join('');
+  if (has('#gal')) $('#gal').innerHTML = POSTERS.map(([f, n, tf, o], i) => { const p = pizzaParts(o, 'g' + i); return `<figure class="ph"><div class="in"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${p.defs}<g transform="${tf}">${bodyOf(p)}</g></svg><img src="images/${f}" alt="${n}" loading="lazy" onerror="this.remove()"></div><figcaption>${n}</figcaption></figure>`; }).join('');
 
   // horaires & statut (heure de Paris)
   const H = { 1: null, 2: [[690, 840], [1080, 1320]], 3: [[690, 840], [1080, 1320]], 4: [[690, 840], [1080, 1320]], 5: [[690, 840], [1080, 1320]], 6: [[690, 870], [1080, 1350]], 0: [[1080, 1320]] };
@@ -167,9 +169,10 @@
   const pr = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
   const gp = t => pr.find(p => p.type === t).value;
   const today = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[gp('weekday')], now = (+gp('hour') % 24) * 60 + +gp('minute');
-  $('#hor').innerHTML = J.map(([n, d]) => { const s = H[d]; return `<li class="${d === today ? 'today ' : ''}${s ? '' : 'ferme'}"><span>${n}</span><span>${s ? s.map(x => fmt(x[0]) + ' – ' + fmt(x[1])).join('  ·  ') : 'Fermé'}</span></li>`; }).join('');
+  if (has('#hor')) $('#hor').innerHTML = J.map(([n, d]) => { const s = H[d]; return `<li class="${d === today ? 'today ' : ''}${s ? '' : 'ferme'}"><span>${n}</span><span>${s ? s.map(x => fmt(x[0]) + ' – ' + fmt(x[1])).join('  ·  ') : 'Fermé'}</span></li>`; }).join('');
   const slots = H[today] || [], op = slots.find(s => now >= s[0] && now < s[1]), st = $('#statut');
-  if (op) st.lastElementChild.textContent = `Ouvert · jusqu'à ${fmt(op[1])}`;
+  if (!st) { /* pas de pastille sur cette page */ }
+  else if (op) st.lastElementChild.textContent = `Ouvert · jusqu'à ${fmt(op[1])}`;
   else { st.classList.add('closed'); const nx = slots.find(s => s[0] > now); st.lastElementChild.textContent = nx ? `Fermé · ouvre à ${fmt(nx[0])}` : 'Fermé pour le moment'; }
 
   // récit de la pâte : SVG composé (boule de pâte + disque garni)
@@ -178,6 +181,7 @@
     let flour = '', bubs = '';
     for (let i = 0; i < 26; i++) { const a = R() * 6.283, d = Math.sqrt(R()) * 80; flour += `<circle cx="${(Math.cos(a) * d).toFixed(1)}" cy="${(Math.sin(a) * d).toFixed(1)}" r="${(1 + R() * 2.4).toFixed(1)}" fill="#fffaf0" opacity="${(.35 + R() * .45).toFixed(2)}"/>`; }
     for (let i = 0; i < 12; i++) { const a = R() * 6.283, d = Math.sqrt(R()) * 70; bubs += `<circle class="bub" cx="${(Math.cos(a) * d).toFixed(1)}" cy="${(Math.sin(a) * d).toFixed(1)}" r="${(5 + R() * 11).toFixed(1)}" fill="#f9ecc8" stroke="#e0c58c" stroke-width="2" opacity="0"/>`; }
+    if (!has('#storyVis')) return;
     $('#storyVis').insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 400 400" aria-hidden="true">${p.defs}
       <defs><radialGradient id="stg"><stop offset="0" stop-color="#ffb24d" stop-opacity=".9"/><stop offset="1" stop-color="#ff8a2b" stop-opacity="0"/></radialGradient>
       <radialGradient id="stb" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff3d2"/><stop offset=".6" stop-color="#f0dcae"/><stop offset="1" stop-color="#d8bd83"/></radialGradient></defs>
@@ -232,7 +236,9 @@
       el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * .28); my((e.clientY - r.top - r.height / 2) * .4); });
       el.addEventListener('pointerleave', () => { mx(0); my(0); });
     });
-    const pv = $('#pv'), pvIn = pv.firstElementChild, list = $('#menuList');
+    const list = $('#menuList');
+    if (list) {
+    const pv = $('#pv'), pvIn = pv.firstElementChild;
     const px = gsap.quickTo(pv, 'x', { duration: .6, ease: 'power3' }), py = gsap.quickTo(pv, 'y', { duration: .6, ease: 'power3' }), pr = gsap.quickTo(pv, 'rotation', { duration: .9, ease: 'power3' });
     gsap.set(pv, { scale: .5, opacity: 0 });
     list.addEventListener('pointermove', e => { px(Math.min(e.clientX + innerWidth * .1, innerWidth - 200)); py(e.clientY); });
@@ -241,11 +247,12 @@
       gsap.to(pv, { opacity: 1, scale: 1, duration: .6, ease: 'back.out(1.5)', overwrite: 'auto' }); pr(gsap.utils.random(-18, 18));
     }));
     list.addEventListener('pointerleave', () => gsap.to(pv, { opacity: 0, scale: .5, duration: .35, overwrite: 'auto' }));
+    }
   }
 
   /* ----- Séquence d'introduction ----- */
   const heroTops = $$('#heroPizza .t');
-  gsap.set(heroTops, { transformOrigin: '50% 50%' });
+  if (home) gsap.set(heroTops, { transformOrigin: '50% 50%' });
   function heroIn() {
     const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
     tl.fromTo('.lg-hero .w', { opacity: 0, clipPath: 'inset(100% 0 0 0)', yPercent: 16, scaleY: 1.14, transformOrigin: '50% 100%' }, { opacity: 1, clipPath: 'inset(0% 0 0 0)', yPercent: 0, scaleY: 1, duration: 1.5, ease: 'expo.out' }, 0)
@@ -261,8 +268,12 @@
   }
   const cn = $('#cn'), o = { v: 0 };
   const ready = new Promise(r => { const f = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(r); document.readyState === 'complete' ? f() : addEventListener('load', f, { once: true }); });
-  ready.then(() => { fitAll(); ScrollTrigger.refresh(); intro(); });
-  setTimeout(() => { if (!introStarted) { fitAll(); intro(); } }, 5000); // filet de sécurité
+  if (home) {
+    ready.then(() => { fitAll(); ScrollTrigger.refresh(); intro(); });
+    setTimeout(() => { if (!introStarted) { fitAll(); intro(); } }, 5000); // filet de sécurité
+  } else {
+    lenis.start(); ready.then(() => ScrollTrigger.refresh());
+  }
   let introStarted = false;
   function intro() {
     if (introStarted) return; introStarted = true;
@@ -276,31 +287,37 @@
   }
 
   /* ----- Hero : défilement ----- */
+  if (home) {
   gsap.to('#heroPizza>div', { rotate: 90, yPercent: 10, scale: 1.14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('#lgHero', { yPercent: -14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('.hero-top', { yPercent: -40, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: '10% top', end: '60% top', scrub: true } });
   gsap.to('#stamp', { rotate: 80, yPercent: -40, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  }
 
   // bandeau : vitesse liée au défilement
+  if (has('#mq')) {
   const mqT = gsap.to('#mq', { xPercent: -25, duration: 22, ease: 'none', repeat: -1 });
   lenis.on('scroll', e => mqT.timeScale(1 + Math.min(Math.abs(e.velocity), 60) / 6));
   gsap.ticker.add(() => mqT.timeScale(gsap.utils.interpolate(mqT.timeScale(), 1, .06)));
+  }
 
   /* ----- Révélations génériques ----- */
   gsap.set('.rv', { y: 34 }); gsap.set('.row', { y: 24 });
   ScrollTrigger.batch('.rv', { start: 'top 90%', once: true, onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', stagger: .1 }) });
   ScrollTrigger.batch('.row', { start: 'top 94%', once: true, onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: .06 }) });
-  [['#carteH .wi', '#carteH'], ['#galH .wi', '#galH'], ['#signH span i', '#signH'], ['#kraftH span i', '#kraftH'], ['#infosH span i', '#infosH']].forEach(([t, tr]) =>
+  [['#carteH .wi', '#carteH'], ['#galH .wi', '#galH'], ['#signH span i', '#signH'], ['#kraftH span i', '#kraftH'], ['#infosH span i', '#infosH']].filter(([t, tr]) => has(tr)).forEach(([t, tr]) =>
     gsap.fromTo(t, { yPercent: 112, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.4, ease: 'expo.out', stagger: .09, scrollTrigger: { trigger: tr, start: 'top 88%', once: true } }));
 
   gsap.fromTo('.f-logo img', { opacity: 0, clipPath: 'inset(100% 0 0 0)', yPercent: 14 }, { opacity: 1, clipPath: 'inset(0% 0 0 0)', yPercent: 0, duration: 1.7, ease: 'expo.out', scrollTrigger: { trigger: '.f-logo', start: 'top 92%', once: true } });
 
   /* ----- Manifeste : texte qui se révèle mot à mot ----- */
+  if (mf) {
   gsap.fromTo($$('#manif .w'), { opacity: .13 }, { opacity: 1, ease: 'none', stagger: .12, scrollTrigger: { trigger: '#manif', start: 'top 80%', end: 'bottom 55%', scrub: true } });
   gsap.to('.brush-s path', { strokeDashoffset: 0, duration: 1.4, ease: 'power2.out', scrollTrigger: { trigger: '.manif .sig', start: 'top 90%', once: true } });
+  }
 
   /* ----- Récit de la pâte (section épinglée) ----- */
-  (function story() {
+  if (has('.story')) (function story() {
     const sv = $('#storyVis svg'), O = { transformOrigin: '50% 50%' };
     const ball = $('.ball', sv), squash = $('.squash', sv), disc = $('.disc', sv), glow = $('.glow', sv), steam = $('.steam', sv), bubs = $$('.bub', sv),
       sauce = $('.p-sauce', disc), cheese = $$('.p-cheese .c', disc), tops = $$('.t', disc), char = $('.p-char', disc), timer = $('#timer');
@@ -340,6 +357,7 @@
   })();
 
   /* ----- Signature ----- */
+  if (has('.sign')) {
   gsap.to('#signPizza>div', { rotate: 140, ease: 'none', scrollTrigger: { trigger: '.sign', start: 'top bottom', end: 'bottom top', scrub: true } });
   (function nuts() {
     const sec = $('.sign'), R = rng(21), N = '<svg class="nut" viewBox="0 0 48 36" aria-hidden="true"><ellipse cx="24" cy="18" rx="22" ry="15" fill="#9bc06a"/><ellipse cx="24" cy="18" rx="22" ry="15" fill="none" stroke="#6f9a3f" stroke-width="3"/><path d="M6 18Q24 8 42 18" fill="none" stroke="#6f9a3f" stroke-width="2.4"/><ellipse cx="24" cy="18" rx="9" ry="5" fill="#6f9a3f" opacity=".5"/></svg>';
@@ -350,12 +368,15 @@
     }
   })();
 
+  }
   /* ----- À emporter ----- */
+  if (has('.kraft')) {
   gsap.fromTo('#box', { rotate: -14, y: 90 }, { rotate: -3, y: -30, ease: 'none', scrollTrigger: { trigger: '.kraft', start: 'top bottom', end: 'bottom top', scrub: true } });
   gsap.fromTo('#hand', { xPercent: 3 }, { xPercent: -3, ease: 'none', scrollTrigger: { trigger: '.kraft', start: 'top bottom', end: 'bottom top', scrub: true } });
   if (fine) {
     const bx = gsap.quickTo('#box', 'rotationY', { duration: .8, ease: 'power3' }), by = gsap.quickTo('#box', 'rotationX', { duration: .8, ease: 'power3' });
     $('.kraft').addEventListener('pointermove', e => { bx((e.clientX / innerWidth - .5) * 18); by(-(e.clientY / innerHeight - .5) * 14); });
+  }
   }
 
   /* ----- Galerie ----- */
