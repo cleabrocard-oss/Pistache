@@ -4,171 +4,392 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pistache – Pizzeria artisanale à La Jarrie</title>
-<meta name="description" content="Pistache, pizzeria artisanale à La Jarrie (17220). Pizzas faites avec amour, sur place ou à emporter. La bonne pâte.">
+<meta name="description" content="Pistache, pizzeria artisanale à La Jarrie (17220). Pâte maison, pizzas généreuses, sur place ou à emporter. La bonne pâte.">
+<meta name="theme-color" content="#6B7F4B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --vert:#6B7F4B; --vert-fonce:#4a5a33; --creme:#F5EBDD; --tomate:#C44E35; --sable:#D7B48A; --encre:#2d3320;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;font-family:"Montserrat",system-ui,sans-serif;background:var(--creme);color:var(--encre);line-height:1.6}
-  a{color:inherit}
-  .damier{height:28px;background:
-    conic-gradient(var(--vert) 25%, var(--creme) 0 50%, var(--vert) 0 75%, var(--creme) 0) 0 0/56px 56px}
-  .script{font-family:"Caveat",cursive;color:var(--tomate);font-weight:700}
+:root{--vert:#6B7F4B;--vert-f:#46552f;--creme:#F5EBDD;--tomate:#C44E35;--sable:#D7B48A;--encre:#2a301c;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:"Montserrat",system-ui,sans-serif;background:var(--creme);color:var(--encre);line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+.script{font-family:"Caveat",cursive;font-weight:700;color:var(--tomate)}
+.damier{height:30px;background:conic-gradient(var(--vert) 25%,var(--creme) 0 50%,var(--vert) 0 75%,var(--creme) 0) 0 0/60px 60px;animation:slide 12s linear infinite}
+@keyframes slide{to{background-position:60px 0}}
 
-  nav{position:sticky;top:0;z-index:10;background:var(--creme);border-bottom:1px solid var(--sable);
-      display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.5rem}
-  nav .logo{font-weight:800;font-size:1.4rem;letter-spacing:.04em;color:var(--vert-fonce);text-decoration:none;text-transform:uppercase}
-  nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0}
-  nav ul a{text-decoration:none;font-weight:500;font-size:.9rem;text-transform:uppercase;letter-spacing:.08em}
-  nav ul a:hover{color:var(--tomate)}
-  @media(max-width:600px){nav ul{gap:.8rem}nav ul a{font-size:.72rem}}
+/* Préchargement */
+#pre{position:fixed;inset:0;background:var(--vert);z-index:100;display:grid;place-items:center;transition:opacity .6s .2s,visibility .6s .2s}
+#pre.off{opacity:0;visibility:hidden}
+#pre span{font-weight:800;font-size:clamp(2rem,8vw,4rem);color:var(--creme);letter-spacing:.1em;text-transform:uppercase;animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scale(.94);opacity:.6}to{transform:scale(1);opacity:1}}
 
-  .hero{background:var(--vert);color:var(--creme);text-align:center;padding:5rem 1.5rem 4.5rem}
-  .hero small{display:block;letter-spacing:.35em;text-transform:uppercase;font-size:.8rem;font-weight:500}
-  .hero h1{font-size:clamp(3.2rem,13vw,7rem);font-weight:800;margin:.3rem 0;line-height:1;text-transform:uppercase;letter-spacing:.02em}
-  .hero .trait{width:70px;height:3px;background:var(--tomate);margin:.8rem auto 1rem;border-radius:3px}
-  .hero p.tag{letter-spacing:.35em;text-transform:uppercase;font-size:.9rem;margin:0 0 2rem}
-  .btn{display:inline-block;background:var(--tomate);color:#fff;padding:.9rem 1.8rem;border-radius:999px;text-decoration:none;
-       font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.85rem;transition:transform .15s}
-  .btn:hover{transform:translateY(-2px)}
-  .btn.clair{background:var(--creme);color:var(--vert-fonce)}
+/* Barre de progression + nav */
+#bar{position:fixed;top:0;left:0;height:4px;background:var(--tomate);width:0;z-index:60}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.6rem;transition:all .35s var(--ease);color:var(--creme)}
+nav.scrolled{background:rgba(245,235,221,.94);backdrop-filter:blur(8px);padding:.65rem 1.6rem;color:var(--vert-f);box-shadow:0 2px 18px rgba(0,0,0,.08)}
+nav .logo{font-weight:800;font-size:1.35rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+nav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0;align-items:center}
+nav ul a{text-decoration:none;font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;position:relative}
+nav ul a:not(.cta)::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--tomate);transition:width .3s}
+nav ul a:not(.cta):hover::after{width:100%}
+nav .cta{background:var(--tomate);color:#fff;padding:.55rem 1.1rem;border-radius:999px}
+@media(max-width:700px){nav ul li:not(:last-child){display:none}}
 
-  section{max-width:980px;margin:0 auto;padding:4rem 1.5rem}
-  h2{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;color:var(--vert-fonce);text-transform:uppercase;margin:0 0 .3rem;letter-spacing:.03em}
-  .sous{font-size:1.7rem;margin:0 0 2rem;display:block}
+/* Hero */
+.hero{position:relative;min-height:100vh;background:var(--vert);color:var(--creme);display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:1rem;padding:7rem 5vw 4rem;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 50%,rgba(255,255,255,.14),transparent 55%)}
+.hero .txt{position:relative;z-index:2}
+.hero small{letter-spacing:.38em;text-transform:uppercase;font-size:.78rem;font-weight:600;display:block;opacity:0;animation:up .8s .5s var(--ease) forwards}
+.hero h1{font-size:clamp(3.6rem,12vw,9rem);font-weight:800;line-height:.95;margin:.4rem 0;text-transform:uppercase}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(60px) rotate(6deg);animation:letter .8s var(--ease) forwards}
+@keyframes letter{to{opacity:1;transform:none}}
+.hero .trait{height:4px;width:0;background:var(--tomate);border-radius:4px;margin:1rem 0;animation:grow 1s 1.5s var(--ease) forwards}
+@keyframes grow{to{width:90px}}
+.hero .tag{font-family:"Caveat",cursive;font-size:clamp(1.8rem,4vw,2.6rem);color:var(--sable);margin:0 0 .6rem;opacity:0;animation:up .8s 1.6s var(--ease) forwards}
+.hero .sub{max-width:34ch;opacity:0;animation:up .8s 1.8s var(--ease) forwards}
+.hero .btns{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.8rem;opacity:0;animation:up .8s 2s var(--ease) forwards}
+@keyframes up{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+.btn{display:inline-block;background:var(--tomate);color:#fff;padding:.95rem 1.8rem;border-radius:999px;text-decoration:none;font-weight:700;text-transform:uppercase;letter-spacing:.09em;font-size:.8rem;transition:transform .25s var(--ease),box-shadow .25s;box-shadow:0 8px 20px rgba(196,78,53,.35)}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 28px rgba(196,78,53,.45)}
+.btn.ghost{background:transparent;border:2px solid var(--creme);box-shadow:none;color:var(--creme)}
+.btn.ghost:hover{background:var(--creme);color:var(--vert-f)}
+.badge{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.4rem;font-size:.82rem;font-weight:600;background:rgba(0,0,0,.22);padding:.4rem .9rem;border-radius:999px;opacity:0;animation:up .8s 2.2s forwards}
+.badge i{width:9px;height:9px;border-radius:50%;background:#7bd36b;box-shadow:0 0 0 0 rgba(123,211,107,.7);animation:ping 1.6s infinite}
+.badge.closed i{background:#e0765f;animation:none}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(123,211,107,0)}100%{box-shadow:0 0 0 0 rgba(123,211,107,0)}}
+.stage{position:relative;z-index:2;display:grid;place-items:center}
+.pizza-wrap{width:min(48vw,560px);aspect-ratio:1;position:relative;animation:float 6s ease-in-out infinite;opacity:0;animation:enter 1.4s .3s var(--ease) forwards,float 6s 1.7s ease-in-out infinite}
+@keyframes enter{from{opacity:0;transform:translateX(120px) rotate(-90deg) scale(.7)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-14px)}}
+.pizza-wrap::after{content:"";position:absolute;left:12%;right:12%;bottom:-6%;height:7%;background:rgba(0,0,0,.28);filter:blur(14px);border-radius:50%;animation:shadow 6s 1.7s ease-in-out infinite}
+@keyframes shadow{50%{transform:scale(.88);opacity:.6}}
+.pz{transform-origin:200px 200px;animation:spin 70s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.top{transform-box:fill-box;transform-origin:center;opacity:0;animation:drop .7s var(--ease) forwards;animation-delay:calc(1.2s + var(--i)*.1s)}
+@keyframes drop{from{opacity:0;transform:translateY(-90px) scale(1.5) rotate(-60deg)}to{opacity:1;transform:none}}
+.leaf{position:absolute;width:90px;opacity:.9;will-change:transform;transition:transform .2s linear}
+.steam{position:absolute;width:10px;height:80px;border-radius:10px;background:linear-gradient(transparent,rgba(255,255,255,.35),transparent);filter:blur(5px);animation:steam 4s ease-in-out infinite}
+@keyframes steam{0%{transform:translateY(30px) scaleY(.6);opacity:0}50%{opacity:1}100%{transform:translateY(-70px) scaleY(1.2);opacity:0}}
+.scroll{position:absolute;bottom:1.6rem;left:50%;translate:-50% 0;width:26px;height:42px;border:2px solid var(--creme);border-radius:20px;opacity:.7;z-index:3}
+.scroll::after{content:"";position:absolute;top:7px;left:50%;width:4px;height:8px;margin-left:-2px;background:var(--creme);border-radius:3px;animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translateY(14px);opacity:0}}
+@media(max-width:850px){.hero{grid-template-columns:1fr;text-align:center;padding-top:6rem}.hero .sub{margin:auto}.hero .btns{justify-content:center}.pizza-wrap{width:min(78vw,420px)}.hero .trait{margin:1rem auto}}
 
-  .valeurs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:2rem;text-align:center}
-  .valeurs div{background:#fff8ee;border:1px solid var(--sable);border-radius:16px;padding:1.2rem}
-  .valeurs b{display:block;font-family:"Caveat",cursive;font-size:1.9rem;color:var(--tomate)}
+/* Bandeau défilant */
+.marquee{background:var(--tomate);color:var(--creme);overflow:hidden;white-space:nowrap;padding:.9rem 0;transform:rotate(-1.2deg);margin:-1rem -2rem 0;position:relative;z-index:5;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.marquee div{display:inline-block;animation:mq 26s linear infinite;font-weight:800;text-transform:uppercase;letter-spacing:.2em;font-size:.95rem}
+.marquee span{margin:0 1.4rem}
+@keyframes mq{to{transform:translateX(-50%)}}
 
-  .carte{background:#fffaf2;border:2px solid var(--vert);border-radius:18px;padding:2rem 1.5rem}
-  .carte h3{color:var(--tomate);text-transform:uppercase;letter-spacing:.2em;font-size:.95rem;margin:2rem 0 .8rem}
-  .carte h3:first-of-type{margin-top:0}
-  .ligne{display:flex;align-items:baseline;gap:.6rem;margin:.9rem 0}
-  .ligne .nom{font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-  .ligne .pointilles{flex:1;border-bottom:2px dotted var(--sable);transform:translateY(-4px)}
-  .ligne .prix{font-weight:700;color:var(--vert-fonce)}
-  .ing{display:block;font-size:.88rem;color:#6b6a55;margin-top:-.6rem;margin-bottom:.4rem}
+section{max-width:1060px;margin:0 auto;padding:5.5rem 1.5rem}
+h2{font-size:clamp(2rem,6vw,3.2rem);font-weight:800;color:var(--vert-f);text-transform:uppercase;margin:0;line-height:1.05}
+.sous{display:block;font-size:2rem;margin:.2rem 0 2.2rem}
 
-  .infos{background:var(--vert);color:var(--creme);max-width:none;padding:0}
-  .infos .in{max-width:980px;margin:0 auto;padding:4rem 1.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2.5rem}
-  .infos h2{color:var(--creme)}
-  .infos .script{color:var(--sable)}
-  .horaires{list-style:none;padding:0;margin:0}
-  .horaires li{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px dotted rgba(245,235,221,.4)}
-  .horaires li.ferme{opacity:.7}
+/* Révélation au scroll */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.rv.left{transform:translateX(-50px)}.rv.right{transform:translateX(50px)}.rv.left.in,.rv.right.in{transform:none}
 
-  footer{text-align:center;padding:2.5rem 1.5rem;background:var(--creme)}
-  footer .script{font-size:2rem;display:block}
-  footer small{color:#6b6a55}
+/* Étapes */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.2rem}
+.step{background:#fff9ef;border:1px solid var(--sable);border-radius:20px;padding:1.6rem 1.3rem;position:relative;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s}
+.step:hover{transform:translateY(-8px);box-shadow:0 18px 34px rgba(70,85,47,.18)}
+.step .n{position:absolute;right:.8rem;top:-.4rem;font-size:5rem;font-weight:800;color:rgba(107,127,75,.14)}
+.step b{display:block;font-family:"Caveat",cursive;font-size:2rem;color:var(--tomate);line-height:1.1}
+.step p{margin:.4rem 0 0;font-size:.92rem}
+.chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-top:3rem;text-align:center}
+.chiffres div{padding:1rem}
+.chiffres strong{display:block;font-size:3rem;font-weight:800;color:var(--vert)}
+.chiffres span{font-size:.78rem;text-transform:uppercase;letter-spacing:.15em;font-weight:600}
+
+/* Carte */
+.fond-vert{background:var(--vert);color:var(--creme);max-width:none}
+.fond-vert .in{max-width:1060px;margin:auto}
+.fond-vert h2{color:var(--creme)}.fond-vert .sous{color:var(--sable)}
+.tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem}
+.tab{border:2px solid var(--creme);background:transparent;color:var(--creme);padding:.6rem 1.2rem;border-radius:999px;font:700 .75rem "Montserrat";text-transform:uppercase;letter-spacing:.1em;cursor:pointer;transition:all .25s}
+.tab:hover,.tab.on{background:var(--creme);color:var(--vert-f)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.2rem}
+.card{background:var(--creme);color:var(--encre);border-radius:22px;padding:1.2rem;display:flex;gap:1rem;align-items:center;transition:transform .35s var(--ease),box-shadow .35s;animation:pop .5s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
+.card:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 22px 40px rgba(0,0,0,.28)}
+.card svg{width:92px;height:92px;flex:none;transition:transform .8s var(--ease)}
+.card:hover svg{transform:rotate(200deg) scale(1.08)}
+.card h3{margin:0;font-size:1rem;text-transform:uppercase;letter-spacing:.05em;display:flex;justify-content:space-between;gap:.6rem}
+.card h3 em{font-style:normal;color:var(--tomate)}
+.card p{margin:.25rem 0 0;font-size:.82rem;color:#5d5f48;line-height:1.45}
+
+/* Galerie photos */
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.ph{position:relative;aspect-ratio:1;border-radius:24px;overflow:hidden;background:var(--vert);display:grid;place-items:center;transition:transform .5s var(--ease)}
+.ph:hover{transform:scale(1.04) rotate(1deg)}
+.ph:nth-child(2){background:var(--tomate)}.ph:nth-child(3){background:#8d6a3d}.ph:nth-child(4){background:var(--vert-f)}
+.ph svg{width:70%;animation:spin 40s linear infinite}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph span{position:absolute;bottom:.8rem;left:1rem;font-family:"Caveat",cursive;font-size:1.7rem;color:var(--creme);text-shadow:0 2px 6px rgba(0,0,0,.4);z-index:2}
+
+/* Infos */
+.infos{background:var(--creme)}
+.infos .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem}
+.boite{background:#fff9ef;border:2px solid var(--vert);border-radius:24px;padding:2rem}
+.horaires{list-style:none;margin:1rem 0 0;padding:0}
+.horaires li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem .6rem;border-bottom:1px dotted var(--sable);border-radius:8px}
+.horaires li.today{background:var(--vert);color:var(--creme);font-weight:700;border-bottom-color:transparent}
+.horaires li.ferme span:last-child{color:var(--tomate)}
+.horaires li.today.ferme span:last-child{color:var(--sable)}
+.map{width:100%;height:260px;border:0;border-radius:18px;margin-top:1rem;filter:saturate(.8)}
+
+footer{background:var(--vert-f);color:var(--creme);text-align:center;padding:3.5rem 1.5rem 2.5rem}
+footer .script{font-size:2.6rem;color:var(--sable);display:block}
+footer small{opacity:.75}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div id="pre"><span>Pistache</span></div>
+<div id="bar"></div>
 
-<nav>
+<nav id="nav">
   <a class="logo" href="#haut">Pistache</a>
   <ul>
+    <li><a href="#pate">Notre pâte</a></li>
     <li><a href="#carte">La carte</a></li>
-    <li><a href="#histoire">Notre pâte</a></li>
-    <li><a href="#infos">Infos</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a class="cta" href="#infos">Nous trouver</a></li>
   </ul>
 </nav>
 
 <header class="hero" id="haut">
-  <small>Pizzeria artisanale</small>
-  <h1>Pistache</h1>
-  <div class="trait"></div>
-  <p class="tag">La bonne pâte.</p>
-  <a class="btn" href="#infos">Commander à emporter</a>
+  <div class="txt">
+    <small>Pizzeria artisanale · La Jarrie</small>
+    <h1 id="titre" aria-label="Pistache">Pistache</h1>
+    <div class="trait"></div>
+    <p class="tag">La bonne pâte.</p>
+    <p class="sub">Des pizzas généreuses, faites avec amour, à déguster sur place ou à emporter.</p>
+    <div class="btns">
+      <a class="btn" href="#carte">Voir la carte</a>
+      <a class="btn ghost" href="#infos">Horaires &amp; accès</a>
+    </div>
+    <div class="badge" id="statut"><i></i><span>Vérification des horaires…</span></div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="pizza-wrap">
+      <span class="steam" style="left:30%;top:2%;animation-delay:0s"></span>
+      <span class="steam" style="left:50%;top:-4%;animation-delay:1.3s"></span>
+      <span class="steam" style="left:68%;top:4%;animation-delay:2.4s"></span>
+      <svg viewBox="0 0 400 400" width="100%" height="100%" role="img" aria-label="Pizza illustrée">
+        <g class="pz">
+          <circle cx="200" cy="200" r="192" fill="#d9a441"/>
+          <circle cx="200" cy="200" r="192" fill="none" stroke="#a9742a" stroke-width="5"/>
+          <g fill="#7a4a1c" opacity=".55">
+            <circle cx="60" cy="140" r="9"/><circle cx="330" cy="90" r="8"/><circle cx="355" cy="250" r="10"/><circle cx="130" cy="340" r="8"/><circle cx="260" cy="365" r="9"/><circle cx="40" cy="260" r="7"/><circle cx="215" cy="14" r="7"/>
+          </g>
+          <circle cx="200" cy="200" r="165" fill="#c44e35"/>
+          <g fill="#f6dc8e">
+            <ellipse cx="130" cy="120" rx="52" ry="38"/><ellipse cx="270" cy="140" rx="58" ry="42" transform="rotate(30 270 140)"/><ellipse cx="200" cy="215" rx="62" ry="44"/><ellipse cx="110" cy="250" rx="48" ry="36" transform="rotate(-20 110 250)"/><ellipse cx="285" cy="270" rx="50" ry="38" transform="rotate(15 285 270)"/><ellipse cx="200" cy="320" rx="46" ry="26"/>
+          </g>
+          <g fill="#fff0b8" opacity=".75"><ellipse cx="150" cy="105" rx="22" ry="12"/><ellipse cx="290" cy="150" rx="24" ry="13"/><ellipse cx="205" cy="200" rx="26" ry="14"/></g>
+          <!-- pepperoni -->
+          <g>
+            <g class="top" style="--i:0"><circle cx="120" cy="150" r="26" fill="#a3322a"/><circle cx="120" cy="150" r="17" fill="#b9473a"/></g>
+            <g class="top" style="--i:1"><circle cx="255" cy="105" r="26" fill="#a3322a"/><circle cx="255" cy="105" r="17" fill="#b9473a"/></g>
+            <g class="top" style="--i:2"><circle cx="300" cy="215" r="26" fill="#a3322a"/><circle cx="300" cy="215" r="17" fill="#b9473a"/></g>
+            <g class="top" style="--i:3"><circle cx="190" cy="195" r="26" fill="#a3322a"/><circle cx="190" cy="195" r="17" fill="#b9473a"/></g>
+            <g class="top" style="--i:4"><circle cx="105" cy="270" r="26" fill="#a3322a"/><circle cx="105" cy="270" r="17" fill="#b9473a"/></g>
+            <g class="top" style="--i:5"><circle cx="230" cy="305" r="26" fill="#a3322a"/><circle cx="230" cy="305" r="17" fill="#b9473a"/></g>
+            <g class="top" style="--i:6"><circle cx="175" cy="95" r="22" fill="#a3322a"/><circle cx="175" cy="95" r="14" fill="#b9473a"/></g>
+          </g>
+          <!-- basilic -->
+          <g fill="#4f7a2e" stroke="#3a5c20" stroke-width="2">
+            <path class="top" style="--i:7" d="M150 200c18-30 46-30 56-6-14 28-42 34-56 6z" transform="rotate(-25 175 200)"/>
+            <path class="top" style="--i:8" d="M250 165c18-26 44-24 52 0-12 26-40 30-52 0z" transform="rotate(20 275 170)"/>
+            <path class="top" style="--i:9" d="M160 285c18-26 44-24 52 0-12 26-40 30-52 0z" transform="rotate(-10 185 290)"/>
+            <path class="top" style="--i:10" d="M210 125c16-24 40-22 46 0-10 24-36 28-46 0z" transform="rotate(35 230 130)"/>
+          </g>
+          <g stroke="#2e4a18" stroke-width="1.5" fill="none" class="top" style="--i:11"><path d="M156 200l40-8M256 168l38 2M166 286l38 0"/></g>
+        </g>
+      </svg>
+    </div>
+    <svg class="leaf" id="l1" style="left:2%;top:10%" viewBox="0 0 90 90"><path d="M10 55C20 15 62 8 80 28 66 66 28 78 10 55z" fill="#4f7a2e" stroke="#3a5c20" stroke-width="3"/><path d="M14 52L72 30" stroke="#2e4a18" stroke-width="2.5"/></svg>
+    <svg class="leaf" id="l2" style="right:0;bottom:6%;width:70px" viewBox="0 0 90 90"><path d="M10 55C20 15 62 8 80 28 66 66 28 78 10 55z" fill="#5b8a35" stroke="#3a5c20" stroke-width="3"/><path d="M14 52L72 30" stroke="#2e4a18" stroke-width="2.5"/></svg>
+    <svg class="leaf" id="l3" style="right:6%;top:2%;width:55px" viewBox="0 0 90 90"><path d="M10 55C20 15 62 8 80 28 66 66 28 78 10 55z" fill="#4f7a2e" stroke="#3a5c20" stroke-width="3"/><path d="M14 52L72 30" stroke="#2e4a18" stroke-width="2.5"/></svg>
+  </div>
+  <div class="scroll" aria-hidden="true"></div>
 </header>
-<div class="damier"></div>
 
-<section id="histoire">
-  <h2>Notre pâte</h2>
-  <span class="script sous">Des pizzas faites avec amour.</span>
-  <p>Chez Pistache, tout commence par la pâte. Préparée chaque jour, avec une farine de qualité, un long temps de repos et beaucoup de patience, elle donne une pizza légère, dorée et bien alvéolée.</p>
-  <p>Sur la pâte, des produits simples et généreux : une sauce tomate maison, de la mozzarella bien fondante, du basilic frais. Des classiques italiens aux recettes plus gourmandes, il y en a pour tous les goûts, sur place ou à emporter.</p>
-  <div class="valeurs">
-    <div><b>Généreuse</b>Des garnitures qui n'ont pas peur d'en faire trop.</div>
-    <div><b>Artisanale</b>Pâte maison, préparée chaque jour.</div>
-    <div><b>Conviviale</b>Une pizza, ça se partage.</div>
-    <div><b>Accessible</b>De bonnes pizzas à prix doux.</div>
+<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="pate">
+  <div class="rv"><h2>Notre pâte</h2><span class="script sous">Des pizzas faites avec amour.</span></div>
+  <div class="steps">
+    <div class="step rv" style="--d:.05s"><span class="n">1</span><b>On pétrit</b><p>Une farine de qualité, de l'eau, du sel, un peu de levain : rien de plus.</p></div>
+    <div class="step rv" style="--d:.15s"><span class="n">2</span><b>On laisse reposer</b><p>Un long temps de repos pour une pâte digeste, légère et pleine de goût.</p></div>
+    <div class="step rv" style="--d:.25s"><span class="n">3</span><b>On garnit</b><p>Sauce tomate maison, mozzarella fondante, basilic frais et garnitures généreuses.</p></div>
+    <div class="step rv" style="--d:.35s"><span class="n">4</span><b>On cuit</b><p>Une cuisson vive pour une croûte dorée, croustillante dehors et moelleuse dedans.</p></div>
+  </div>
+  <div class="chiffres rv">
+    <div><strong data-n="100" data-s="%">0</strong><span>Pâte maison</span></div>
+    <div><strong data-n="15" data-s="+">0</strong><span>Recettes</span></div>
+    <div><strong data-n="6" data-s="/7">0</strong><span>Jours ouverts</span></div>
+    <div><strong data-n="1" data-s=" seul but">0</strong><span>Régaler</span></div>
   </div>
 </section>
 
-<section id="carte">
-  <h2>La carte</h2>
-  <span class="script sous">Alors, elle était bonne ?</span>
-  <div class="carte">
-
-    <h3>Base tomate</h3>
-    <div class="ligne"><span class="nom">Margherita</span><span class="pointilles"></span><span class="prix">11 €</span></div>
-    <span class="ing">Tomate, mozzarella, basilic frais, huile d'olive</span>
-    <div class="ligne"><span class="nom">Regina</span><span class="pointilles"></span><span class="prix">13 €</span></div>
-    <span class="ing">Tomate, mozzarella, jambon, champignons</span>
-    <div class="ligne"><span class="nom">Diavola</span><span class="pointilles"></span><span class="prix">14 €</span></div>
-    <span class="ing">Tomate, mozzarella, salami piquant, piment</span>
-    <div class="ligne"><span class="nom">Napolitaine</span><span class="pointilles"></span><span class="prix">13 €</span></div>
-    <span class="ing">Tomate, mozzarella, anchois, câpres, olives</span>
-    <div class="ligne"><span class="nom">Orientale</span><span class="pointilles"></span><span class="prix">14 €</span></div>
-    <span class="ing">Tomate, mozzarella, merguez, poivrons, oignons</span>
-    <div class="ligne"><span class="nom">Végétarienne</span><span class="pointilles"></span><span class="prix">14 €</span></div>
-    <span class="ing">Tomate, mozzarella, courgettes, poivrons, aubergines, olives</span>
-    <div class="ligne"><span class="nom">Calzone</span><span class="pointilles"></span><span class="prix">14 €</span></div>
-    <span class="ing">Pizza pliée : tomate, mozzarella, jambon, œuf, champignons</span>
-
-    <h3>Base crème</h3>
-    <div class="ligne"><span class="nom">4 Fromages</span><span class="pointilles"></span><span class="prix">15 €</span></div>
-    <span class="ing">Crème, mozzarella, gorgonzola, chèvre, parmesan</span>
-    <div class="ligne"><span class="nom">Chèvre-miel</span><span class="pointilles"></span><span class="prix">14 €</span></div>
-    <span class="ing">Crème, mozzarella, chèvre, miel, noix</span>
-    <div class="ligne"><span class="nom">Savoyarde</span><span class="pointilles"></span><span class="prix">15 €</span></div>
-    <span class="ing">Crème, mozzarella, pommes de terre, lardons, reblochon, oignons</span>
-    <div class="ligne"><span class="nom">Saumon</span><span class="pointilles"></span><span class="prix">16 €</span></div>
-    <span class="ing">Crème, mozzarella, saumon fumé, citron, aneth</span>
-
-    <h3>Les gourmandes</h3>
-    <div class="ligne"><span class="nom">La Pistache</span><span class="pointilles"></span><span class="prix">16 €</span></div>
-    <span class="ing">Notre signature : crème de pistache, mortadelle, burrata, éclats de pistaches</span>
-    <div class="ligne"><span class="nom">Burrata</span><span class="pointilles"></span><span class="prix">16 €</span></div>
-    <span class="ing">Tomate, jambon cru, burrata, roquette, copeaux de parmesan</span>
-    <div class="ligne"><span class="nom">Dessert Nutella</span><span class="pointilles"></span><span class="prix">8 €</span></div>
-    <span class="ing">Pâte à pizza, Nutella, banane ou noisettes</span>
-  </div>
-</section>
 <div class="damier"></div>
 
-<div class="infos" id="infos">
+<section class="fond-vert" id="carte">
   <div class="in">
-    <div>
-      <h2>Venir nous voir</h2>
-      <span class="script sous">À emporter ou sur place</span>
-      <p><b>Pistache</b><br>12, rue de la Providence<br>17220 La Jarrie</p>
-      <p><a class="btn clair" target="_blank" rel="noopener"
-         href="https://www.google.com/maps/search/?api=1&query=12+rue+de+la+Providence+17220+La+Jarrie">Voir sur la carte</a></p>
+    <div class="rv"><h2>La carte</h2><span class="script sous">Alors, elle était bonne ?</span></div>
+    <div class="tabs rv" id="tabs">
+      <button class="tab on" data-f="all">Toutes</button>
+      <button class="tab" data-f="tomate">Base tomate</button>
+      <button class="tab" data-f="creme">Base crème</button>
+      <button class="tab" data-f="gourmande">Gourmandes</button>
     </div>
-    <div>
-      <h2>Horaires</h2>
-      <span class="script sous">Du mardi au dimanche</span>
-      <ul class="horaires">
-        <li class="ferme"><span>Lundi</span><span>Fermé</span></li>
-        <li><span>Mardi – Vendredi</span><span>11h30–14h00 · 18h00–22h00</span></li>
-        <li><span>Samedi</span><span>11h30–14h30 · 18h00–22h30</span></li>
-        <li><span>Dimanche</span><span>18h00–22h00</span></li>
-      </ul>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<div class="damier"></div>
+
+<section id="galerie">
+  <div class="rv"><h2>En images</h2><span class="script sous">Ça sent déjà bon…</span></div>
+  <div class="galerie" id="gal"></div>
+</section>
+
+<section class="infos" id="infos" style="max-width:1060px">
+  <div class="rv"><h2>Venir nous voir</h2><span class="script sous">Sur place ou à emporter</span></div>
+  <div class="cols">
+    <div class="boite rv left">
+      <h3 style="margin:0;text-transform:uppercase;letter-spacing:.12em;color:var(--tomate)">Adresse</h3>
+      <p style="font-size:1.15rem;margin:.6rem 0 1rem"><b>Pistache</b><br>12, rue de la Providence<br>17220 La Jarrie</p>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=12+rue+de+la+Providence+17220+La+Jarrie">Itinéraire</a>
+      <iframe class="map" loading="lazy" title="Plan" src="https://www.openstreetmap.org/export/embed.html?bbox=-1.0%2C46.08%2C-0.95%2C46.12&layer=mapnik"></iframe>
+    </div>
+    <div class="boite rv right">
+      <h3 style="margin:0;text-transform:uppercase;letter-spacing:.12em;color:var(--tomate)">Horaires</h3>
+      <ul class="horaires" id="hor"></ul>
     </div>
   </div>
-</div>
+</section>
 
 <footer>
   <span class="script">La bonne pâte.</span>
-  <small>© 2026 Pistache · Pizzeria artisanale · 12, rue de la Providence, 17220 La Jarrie</small>
+  <p>Pistache · Pizzeria artisanale<br>12, rue de la Providence, 17220 La Jarrie</p>
+  <small>© 2026 Pistache</small>
 </footer>
 
+<script>
+/* Titre lettre par lettre */
+const t=document.getElementById('titre');
+t.innerHTML=[...'Pistache'].map((c,i)=>`<span style="animation-delay:${.6+i*.07}s">${c}</span>`).join('');
+addEventListener('load',()=>setTimeout(()=>document.getElementById('pre').classList.add('off'),500));
+
+/* Bandeau */
+const words=['La bonne pâte','Fait maison','Pizzeria artisanale','Sur place & à emporter','Généreuse','Conviviale'];
+document.getElementById('mq').innerHTML=Array(2).fill(words.map(w=>`<span>${w}</span><span>★</span>`).join('')).join('');
+
+/* Nav + barre de progression */
+const nav=document.getElementById('nav'),bar=document.getElementById('bar');
+function onScroll(){
+  nav.classList.toggle('scrolled',scrollY>50);
+  const h=document.documentElement;bar.style.width=(scrollY/(h.scrollHeight-h.clientHeight)*100)+'%';
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* Parallaxe feuilles de basilic */
+const stage=document.getElementById('stage'),leaves=[...document.querySelectorAll('.leaf')];
+stage.addEventListener('pointermove',e=>{
+  const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  leaves.forEach((l,i)=>{const k=(i+1)*22;l.style.transform=`translate(${x*k}px,${y*k}px) rotate(${x*40*(i+1)}deg)`});
+});
+addEventListener('scroll',()=>leaves.forEach((l,i)=>{if(!l.matches(':hover'))l.style.translate=`0 ${scrollY*.06*(i+1)}px`}),{passive:true});
+
+/* Mini-pizzas pour la carte */
+const pts=[[-20,-14],[17,-18],[0,3],[-22,15],[21,13],[3,-31],[-4,29]];
+function mini(c,t){
+  const sauce=c==='creme'?'#f2e2b6':'#c44e35';
+  let tops='';
+  const dot=(x,y,r,f)=>`<circle cx="${60+x}" cy="${60+y}" r="${r}" fill="${f}"/>`;
+  if(t==='basil')tops=pts.slice(0,4).map(p=>`<ellipse cx="${60+p[0]}" cy="${60+p[1]}" rx="8" ry="5" fill="#4f7a2e" transform="rotate(${p[0]*3} ${60+p[0]} ${60+p[1]})"/>`).join('')+pts.slice(4,6).map(p=>dot(p[0],p[1],7,'#fff4d0')).join('');
+  else if(t==='jambon')tops=pts.map((p,i)=>dot(p[0],p[1],6,i%2?'#e9a0a0':'#8a6a4a')).join('');
+  else if(t==='pep')tops=pts.map(p=>dot(p[0],p[1],7.5,'#a3322a')).join('');
+  else if(t==='veg')tops=pts.map((p,i)=>dot(p[0],p[1],6,['#4f7a2e','#e8a02f','#6a2f4a','#2f3b24'][i%4])).join('');
+  else if(t==='fromage')tops=pts.map((p,i)=>dot(p[0],p[1],7,['#fff4d0','#9bb2c9','#f5e8b0','#fffaf0'][i%4])).join('');
+  else if(t==='pistache')tops=pts.map((p,i)=>dot(p[0],p[1],6.5,i%2?'#9bc06a':'#e7a0a8')).join('');
+  else if(t==='dessert')tops=pts.map(p=>dot(p[0],p[1],6.5,'#4a2c1a')).join('');
+  else if(t==='saumon')tops=pts.map((p,i)=>dot(p[0],p[1],6.5,i%3?'#f08a62':'#4f7a2e')).join('');
+  else tops=pts.map(p=>dot(p[0],p[1],6,'#e8c26a')).join('');
+  return `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#d9a441"/><circle cx="60" cy="60" r="57" fill="none" stroke="#a9742a" stroke-width="2"/><circle cx="60" cy="60" r="48" fill="${sauce}"/>${c==='creme'?'':'<circle cx="52" cy="52" r="26" fill="#f6dc8e" opacity=".8"/><circle cx="72" cy="70" r="20" fill="#f6dc8e" opacity=".8"/>'}${tops}</svg>`;
+}
+const menu=[
+ ['Margherita',11,'tomate','basil','Tomate, mozzarella, basilic frais, huile d\'olive'],
+ ['Regina',13,'tomate','jambon','Tomate, mozzarella, jambon, champignons'],
+ ['Diavola',14,'tomate','pep','Tomate, mozzarella, salami piquant, piment'],
+ ['Napolitaine',13,'tomate','saumon','Tomate, mozzarella, anchois, câpres, olives'],
+ ['Orientale',14,'tomate','pep','Tomate, mozzarella, merguez, poivrons, oignons'],
+ ['Végétarienne',14,'tomate','veg','Tomate, mozzarella, courgettes, poivrons, aubergines, olives'],
+ ['Calzone',14,'tomate','jambon','Pizza pliée : tomate, mozzarella, jambon, œuf, champignons'],
+ ['4 Fromages',15,'creme','fromage','Crème, mozzarella, gorgonzola, chèvre, parmesan'],
+ ['Chèvre-miel',14,'creme','fromage','Crème, mozzarella, chèvre, miel, noix'],
+ ['Savoyarde',15,'creme','jambon','Crème, mozzarella, pommes de terre, lardons, reblochon, oignons'],
+ ['Saumon',16,'creme','saumon','Crème, mozzarella, saumon fumé, citron, aneth'],
+ ['La Pistache',16,'gourmande','pistache','Notre signature : crème de pistache, mortadelle, burrata, éclats de pistaches'],
+ ['Burrata',16,'gourmande','basil','Tomate, jambon cru, burrata, roquette, copeaux de parmesan'],
+ ['Dessert Nutella',8,'gourmande','dessert','Pâte à pizza, Nutella, banane ou noisettes']
+];
+const grid=document.getElementById('grid');
+function render(f){
+  grid.innerHTML=menu.filter(m=>f==='all'||m[2]===f).map((m,i)=>
+   `<article class="card" style="animation-delay:${i*.05}s">${mini(m[2],m[3])}<div><h3>${m[0]}<em>${m[1]} €</em></h3><p>${m[4]}</p></div></article>`).join('');
+}
+render('all');
+document.getElementById('tabs').addEventListener('click',e=>{
+  const b=e.target.closest('.tab');if(!b)return;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');render(b.dataset.f);
+});
+
+/* Galerie : affiche vos photos si elles existent dans /images, sinon une illustration */
+const gal=[['pizza-1.jpg','Margherita'],['pizza-2.jpg','Diavola'],['pizza-3.jpg','La Pistache'],['pizza-4.jpg','Notre four']];
+const kinds=[['tomate','basil'],['tomate','pep'],['gourmande','pistache'],['creme','fromage']];
+document.getElementById('gal').innerHTML=gal.map((g,i)=>
+ `<div class="ph rv" style="--d:${i*.1}s">${mini(...kinds[i])}<img src="images/${g[0]}" alt="${g[1]}" loading="lazy" onerror="this.remove()"><span>${g[1]}</span></div>`).join('');
+
+/* Horaires + statut ouvert / fermé (heure de Paris) */
+const H={1:null,2:[[690,840],[1080,1320]],3:[[690,840],[1080,1320]],4:[[690,840],[1080,1320]],5:[[690,840],[1080,1320]],6:[[690,870],[1080,1350]],0:[[1080,1320]]};
+const jours=[['Lundi',1],['Mardi',2],['Mercredi',3],['Jeudi',4],['Vendredi',5],['Samedi',6],['Dimanche',0]];
+const fmt=m=>`${Math.floor(m/60)}h${String(m%60).padStart(2,'0')}`;
+const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+const get=t=>parts.find(p=>p.type===t).value;
+const dmap={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+const today=dmap[get('weekday')],now=(+get('hour')%24)*60+ +get('minute');
+document.getElementById('hor').innerHTML=jours.map(([n,d])=>{
+  const s=H[d];
+  return `<li class="${d===today?'today ':''}${s?'':'ferme'}"><span>${n}</span><span>${s?s.map(x=>fmt(x[0])+' – '+fmt(x[1])).join(' · '):'Fermé'}</span></li>`}).join('');
+const slots=H[today]||[];
+const open=slots.find(s=>now>=s[0]&&now<s[1]);
+const st=document.getElementById('statut');
+if(open){st.querySelector('span').textContent=`Ouvert maintenant · jusqu'à ${fmt(open[1])}`}
+else{
+  st.classList.add('closed');
+  const nxt=slots.find(s=>s[0]>now);
+  st.querySelector('span').textContent=nxt?`Fermé · ouvre à ${fmt(nxt[0])}`:'Fermé pour le moment';
+}
+
+/* Apparition au scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+const watch=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));watch();
+
+/* Compteurs */
+const co=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;co.unobserve(e.target);
+  const el=e.target,n=+el.dataset.n,s=el.dataset.s||'';let k=0;
+  const step=()=>{k+=Math.max(1,n/40);if(k>=n){el.textContent=n+s}else{el.textContent=Math.round(k)+s;requestAnimationFrame(step)}};step();
+}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(el=>co.observe(el));
+</script>
 </body>
 </html>
