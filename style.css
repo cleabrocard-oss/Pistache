@@ -398,3 +398,59 @@ mark.todo{background:#f3d9a4;color:#6b3b12;padding:.05em .35em;border-radius:4px
 body.home #nav .logo{opacity:0;pointer-events:none;transition:opacity .5s}
 body.home #nav.show-logo .logo{opacity:1;pointer-events:auto}
 @media(max-width:860px){.carte-head h2,.sign h2,.kraft h2,.gal-head h2,.infos h2{line-height:1.05}}
+
+/* ===== Hero : logo tout en haut ===== */
+.hero{--lw:min(54vw,80vh)}
+.lg-hero{margin:0;width:var(--lw)}
+.hero-top{margin-top:clamp(.6rem,2vh,1.6rem)}
+.hero-copy{margin-top:clamp(.4rem,2vh,1.2rem)}
+.hero-bottom{margin-top:auto}
+.hero-pizza{top:14vh}
+.stamp{bottom:auto;top:calc(14vh + var(--pz)*.78)}
+@media(max-width:860px){
+  .hero{height:auto;min-height:100svh;--lw:100%;padding-top:4.6rem}
+  .lg-hero{width:100%}
+  .hero-top{margin-top:.8rem}
+  .hero-copy{margin-top:0}
+  .hero-pizza{position:relative;right:auto;top:auto;margin:1rem 0 1rem 8vw;--pz:84vw}
+  .stamp{top:auto;right:var(--pad);bottom:auto;margin-top:0;position:absolute;width:76px;top:calc(4.6rem + 52vw + 9rem)}
+  .hero-bottom{margin-top:.6rem}
+}
+/* ===== Page histoire ===== */
+.hist-hero{background:var(--creme);color:var(--vert-f);padding:clamp(8rem,16vw,12rem) var(--pad) clamp(3rem,6vw,5rem)}
+.hist-hero h1{font-weight:800;text-transform:uppercase;letter-spacing:.005em;line-height:1.02;font-size:clamp(2.4rem,9vw,8rem);margin-top:1rem}
+.hist-story{background:var(--creme);padding:0 var(--pad) clamp(4rem,8vw,7rem)}
+.hs-in{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.hs-txt .lead{font-weight:700;font-size:clamp(1.2rem,2.2vw,1.8rem);line-height:1.3;color:var(--vert-f);margin:1rem 0 1.4rem}
+.hs-txt p{font-size:1.02rem;line-height:1.7;color:#464b36;margin-bottom:1rem;max-width:56ch}
+.hs-card{position:relative;aspect-ratio:1;border-radius:28px;overflow:hidden;background:var(--vert);display:grid;place-items:center}
+.damier-c{position:absolute;inset:0;background:conic-gradient(rgba(255,255,255,.14) 25%,transparent 0 50%,rgba(255,255,255,.14) 0 75%,transparent 0) 0 0/20% 20%}
+.hs-card .script{position:relative;font-size:clamp(2rem,5vw,3.6rem);color:var(--creme);transform:rotate(-4deg)}
+.hist-chef{background:var(--vert-f);color:var(--creme);padding:clamp(4rem,9vw,8rem) var(--pad)}
+.hc-in{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.ph-slot{aspect-ratio:1;border-radius:50%;background:var(--vert);display:grid;place-items:center;position:relative;max-width:420px;margin:auto;overflow:hidden}
+.ph-slot svg{width:70%}
+.ph-slot small{position:absolute;bottom:12%;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--creme);opacity:.8}
+.hc-txt .kicker{color:var(--sable)}
+.hc-txt h2{font-weight:800;text-transform:uppercase;letter-spacing:.005em;line-height:1.05;font-size:clamp(2rem,5vw,4rem);margin:1rem 0 .4rem}
+.hc-txt .role{font-family:"Caveat",cursive;font-weight:700;font-size:1.7rem;color:var(--sable);margin-bottom:1rem}
+.hc-txt p{line-height:1.7;max-width:52ch}
+.hist-chef mark.todo{background:#f3d9a4}
+.hist-ing{background:var(--creme);padding:clamp(4rem,9vw,8rem) var(--pad)}
+.hi-head h2{font-weight:800;text-transform:uppercase;letter-spacing:.005em;line-height:1.02;font-size:clamp(2.2rem,7vw,6rem);color:var(--vert-f);margin:.8rem 0 1rem}
+.hi-head p{max-width:50ch;line-height:1.6;color:#464b36}
+.ing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.4vw,2rem);margin-top:clamp(2rem,5vw,4rem)}
+.ing{background:#fff8ea;border:2px solid rgba(63,76,42,.14);border-radius:22px;padding:1.6rem}
+.ing .ico{width:64px;height:64px;margin-bottom:1rem}
+.ing .ico svg{width:100%;height:100%}
+.ing h3{font-weight:800;text-transform:uppercase;font-size:1.15rem;letter-spacing:.02em;color:var(--vert-f);margin-bottom:.5rem}
+.ing p{font-size:.95rem;line-height:1.55;color:#5b6046}
+@media(max-width:860px){
+  .hs-in,.hc-in{grid-template-columns:1fr}
+  .hs-card{aspect-ratio:16/10}
+  .ph-slot{max-width:260px}
+  .ing-grid{grid-template-columns:1fr 1fr}
+  .ing{padding:1.1rem}
+}
+@media(max-width:480px){.ing-grid{grid-template-columns:1fr}}
+.hc-txt h2 mark{font-size:.45em;display:inline-block;line-height:1.3}.hist-hero h1 mark{font-size:.5em}
