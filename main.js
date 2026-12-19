@@ -131,6 +131,7 @@
   const split = (str, cls) => [...str].map(c => c === ' ' ? ' ' : `<span class="l"><span>${c}</span></span>`).join('');
   const has = s => !!$(s);
   const home = has('.hero');
+  if (home) { document.body.classList.add('home'); if (!matchMedia('(prefers-reduced-motion: no-preference)').matches) document.body.classList.remove('home'); }
   if (has('#heroPizza>div')) $('#heroPizza>div').innerHTML = pizzaSVG(HERO, 'h');
   if (has('#signPizza>div')) $('#signPizza>div').innerHTML = pizzaSVG(MENU[11].o, 's');
 
@@ -138,7 +139,7 @@
   ['carteH', 'galH'].forEach(id => { const e = $('#' + id); if (!e) return; e.innerHTML = e.textContent.split(' ').map(w => `<span class="wi">${w}</span>`).join(' '); });
 
   // bandeau
-  const words = ['Pizzas à emporter', 'Pâte maison', 'Sur place & à emporter', 'Généreuse', 'Conviviale', 'La Jarrie'];
+  const words = ['Pizzas à emporter', 'Pâte maison', 'Préparée à la commande', 'Généreuse', 'Conviviale', 'La Jarrie'];
   const seq = words.map(w => `<span>${w}</span>`).join('');
   if (has('#mq')) $('#mq').innerHTML = seq + seq + seq + seq;
 
@@ -219,7 +220,7 @@
   gsap.ticker.lagSmoothing(0);
 
   // navigation : masquée en descendant, visible en remontant
-  lenis.on('scroll', e => { nav.classList.toggle('solid', e.scroll > 40); nav.classList.toggle('hide', !menuOpen && e.direction === 1 && e.scroll > 500); });
+  lenis.on('scroll', e => { nav.classList.toggle('show-logo', e.scroll > innerHeight * .85); nav.classList.toggle('solid', e.scroll > 40); nav.classList.toggle('hide', !menuOpen && e.direction === 1 && e.scroll > 500); });
   $$('[data-t]').forEach(a => a.addEventListener('click', ev => {
     const h = a.getAttribute('href'); if (!h || h[0] !== '#') return; ev.preventDefault(); setMenu(false);
     setTimeout(() => lenis.scrollTo(h === '#haut' ? 0 : h, { duration: 1.8, easing: t => 1 - Math.pow(1 - t, 4) }), menuOpen ? 0 : 0);
