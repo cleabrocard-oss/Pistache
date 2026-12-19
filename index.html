@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pistache Pizza</title>
+<meta name="description" content="Wood-fired pizzas, made fresh every day.">
+<style>
+  :root{--bg:#fff8ee;--ink:#2b1d14;--red:#c8402a;--green:#5b7f3a;--card:#fff;--muted:#7a6a5c}
+  @media (prefers-color-scheme:dark){:root{--bg:#1d1612;--ink:#f6ebdd;--card:#2a211b;--muted:#b9a897}}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  header{text-align:center;padding:4rem 1.5rem 3rem;background:linear-gradient(160deg,var(--red),#e8803a);color:#fff}
+  header h1{font-size:clamp(2.5rem,8vw,4.5rem);margin:0}
+  header p{font-size:1.2rem;margin:.5rem 0 1.5rem}
+  .btn{display:inline-block;background:#fff;color:var(--red);padding:.8rem 1.6rem;border-radius:999px;text-decoration:none;font-weight:bold}
+  section{max-width:900px;margin:0 auto;padding:3rem 1.5rem}
+  h2{color:var(--red);font-size:2rem;margin-top:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+  .card{background:var(--card);border-radius:14px;padding:1.2rem;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  .card h3{margin:0 0 .3rem;display:flex;justify-content:space-between;gap:1rem}
+  .card p{margin:0;color:var(--muted);font-size:.95rem}
+  .price{color:var(--green)}
+  footer{text-align:center;padding:2rem 1.5rem;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>🍕 Pistache Pizza</h1>
+  <p>Wood-fired pizzas, made fresh every day.</p>
+  <a class="btn" href="#contact">Order now</a>
+</header>
+
+<section id="menu">
+  <h2>Our pizzas</h2>
+  <div class="grid">
+    <div class="card"><h3>Margherita <span class="price">€10</span></h3><p>Tomato, mozzarella, fresh basil, olive oil.</p></div>
+    <div class="card"><h3>Regina <span class="price">€12</span></h3><p>Tomato, mozzarella, ham, mushrooms.</p></div>
+    <div class="card"><h3>Diavola <span class="price">€13</span></h3><p>Tomato, mozzarella, spicy salami, chili.</p></div>
+    <div class="card"><h3>Quattro Formaggi <span class="price">€13</span></h3><p>Mozzarella, gorgonzola, parmesan, goat cheese.</p></div>
+    <div class="card"><h3>Pistache <span class="price">€14</span></h3><p>Our signature: pistachio cream, mortadella, burrata.</p></div>
+    <div class="card"><h3>Veggie <span class="price">€12</span></h3><p>Tomato, mozzarella, zucchini, peppers, olives.</p></div>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About us</h2>
+  <p>We make our dough every morning and let it rest for 48 hours. Simple ingredients, a very hot oven, and a lot of love in every pizza.</p>
+</section>
+
+<section id="contact">
+  <h2>Order &amp; contact</h2>
+  <p>Open every day, 11:30 am – 10:00 pm.</p>
+  <p>📞 Phone: 00 00 00 00 00<br>📍 Address: your address here</p>
+</section>
+
+<footer>© 2026 Pistache Pizza</footer>
+</body>
+</html>
