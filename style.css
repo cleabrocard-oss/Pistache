@@ -171,8 +171,7 @@ body.home #nav.show-logo .logo,body.home.menu-open #nav .logo{opacity:1;pointer-
 .sign-in{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,6vw,6rem);align-items:center}
 .sign h2{margin:.9rem 0 1.2rem}
 .sign .txt{margin-bottom:1.8rem}
-.sign-vis{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin-inline:auto;border-radius:50%;background:var(--vert);display:grid;place-items:center;box-shadow:0 0 0 clamp(8px,1.4vw,16px) rgba(245,235,221,.08)}
-.sign-vis::before{content:"";position:absolute;inset:7%;border-radius:50%;border:2px dashed rgba(245,235,221,.35);animation:spin 60s linear infinite}
+.sign-vis{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin-inline:auto;display:grid;place-items:center}
 .sign-vis .big{width:46%;filter:drop-shadow(0 18px 20px rgba(0,0,0,.3));transform:rotate(-14deg)}
 .sign-vis .nut{position:absolute;width:12%;filter:drop-shadow(0 8px 8px rgba(0,0,0,.25))}
 .sign-vis .nut:nth-child(2){left:10%;top:22%;transform:rotate(20deg)}
@@ -344,7 +343,7 @@ html.anim .stamp{animation:stp .9s var(--ease) 1.6s both}
 @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes pz{from{opacity:0;transform:scale(.6) rotate(-120deg)}to{opacity:1;transform:none}}
 @keyframes stp{from{opacity:0;transform:scale(2) rotate(-70deg)}to{opacity:1;transform:rotate(-10deg)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marquee .tk,.stamp .ring,.sign-vis::before{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marquee .tk,.stamp .ring}
 
 /* ---------- Tablette ---------- */
 @media(max-width:1000px){
