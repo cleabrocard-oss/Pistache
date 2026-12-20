@@ -324,7 +324,7 @@ footer{position:relative;background:var(--vert);color:var(--creme);overflow:hidd
 .f-top h4{margin:0 0 .8rem;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--sable)}
 .f-top a:hover{color:var(--sable)}
 .f-logo{padding:clamp(.5rem,2vw,1.5rem) var(--pad) clamp(1.5rem,3vw,2.5rem)}
-.f-logo img{width:min(62%,300px);height:auto;margin:0 auto}
+.f-logo img{width:min(50%,190px);height:auto;margin:0 auto}
 .f-bar{display:flex;justify-content:space-between;align-items:center;gap:.8rem 1.5rem;flex-wrap:wrap;padding:1.1rem var(--pad);font-size:.78rem;border-top:1px solid rgba(245,235,221,.12)}
 .f-bar .script{font-size:1.5rem;color:var(--sable)}
 .f-bar a{text-decoration:underline;text-underline-offset:3px;opacity:.85}
