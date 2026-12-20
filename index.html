@@ -3,153 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pistache – Pizzas à emporter à La Jarrie</title>
-<meta name="description" content="Pistache, pizzas artisanales à emporter à La Jarrie (17220). Pâte maison longuement reposée, pizzas généreuses, à emporter.">
+<title>Pistache – Pizzeria artisanale à La Jarrie · Pizzas à emporter</title>
+<meta name="description" content="Pistache, pizzeria à La Jarrie (17220), en Charente-Maritime : pizzas artisanales à emporter, pâte travaillée avec patience, recettes généreuses.">
+<link rel="canonical" href="https://pistachepizza.fr/">
 <meta name="theme-color" content="#6B7F4B">
-<meta property="og:title" content="Pistache – Pizzas à emporter à La Jarrie">
-<meta property="og:description" content="Des pizzas faites avec amour, à emporter. 12 rue de la Providence, La Jarrie.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Pistache">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Pistache – Pizzeria artisanale à La Jarrie · Pizzas à emporter">
+<meta property="og:description" content="Pistache, pizzeria à La Jarrie (17220), en Charente-Maritime : pizzas artisanales à emporter, pâte travaillée avec patience, recettes généreuses.">
+<meta property="og:url" content="https://pistachepizza.fr/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "@id": "https://pistachepizza.fr/#pizzeria", "name": "Pistache", "description": "Pizzeria artisanale à La Jarrie (Charente-Maritime) : pizzas à emporter préparées à la commande.", "url": "https://pistachepizza.fr/", "servesCuisine": "Pizza", "hasMenu": "https://pistachepizza.fr/carte.html", "address": {"@type": "PostalAddress", "streetAddress": "12, rue de la Providence", "postalCode": "17220", "addressLocality": "La Jarrie", "addressRegion": "Charente-Maritime", "addressCountry": "FR"}, "areaServed": "La Jarrie", "currenciesAccepted": "EUR"}</script>
 </head>
-<body>
-
-<!-- Préchargeur : tampon rond + compteur -->
-<div id="pre" aria-hidden="true">
-  <div class="box">
-    <svg viewBox="0 0 200 200"><defs><path id="pc" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#pc">PIZZAS À EMPORTER • LA JARRIE • FAIT MAISON •</textPath></text></svg>
-    <div class="cnt"><span id="cn">0</span><small>%</small></div>
-  </div>
-  <div class="brand"><img src="assets/marque-creme.svg" alt="" width="120" height="36"></div>
-</div>
+<body class="home" id="top">
 <div class="grain" aria-hidden="true"></div>
-<div class="cur" id="cur" aria-hidden="true"></div>
-<div class="pv" id="pv" aria-hidden="true"><div></div></div>
-
 <header id="nav" data-theme="dark">
-  <a class="logo" href="index.html" aria-label="Pistache, accueil"><img class="c" src="assets/marque-creme.svg" alt="Pistache" width="108" height="32"><img class="v" src="assets/marque-vert.svg" alt="" width="108" height="32"></a>
-  <ul>
-    <li><a href="histoire.html">Notre histoire</a></li>
-    <li><a href="carte.html">Nos pizzas</a></li>
-    <li><a href="galerie.html">En images</a></li>
-    <li><a class="pill" href="infos.html">Nous trouver</a></li>
-  </ul>
-  <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><i></i><i></i></button>
+  <a class="logo" href="index.html" aria-label="Pistache, retour à l'accueil"><img class="c" src="assets/marque-creme.svg" alt="Pistache" width="108" height="32"><img class="v" src="assets/marque-vert.svg" alt="" width="108" height="32"></a>
+  <nav aria-label="Navigation principale"><ul><li><a href="index.html" aria-current="page">Accueil</a></li><li><a href="histoire.html">Notre histoire</a></li><li><a href="carte.html">Nos pizzas</a></li><li><a href="galerie.html">En images</a></li><li><a href="infos.html">Nous trouver</a></li><li><a class="pill" href="carte.html">Découvrir la carte</a></li></ul></nav>
+  <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mm"><i></i><i></i></button>
 </header>
-
 <nav id="mm" aria-label="Menu mobile">
-  <ul><li><a class="big" href="histoire.html"><span>Notre histoire</span></a></li><li><a class="big" href="carte.html"><span>Nos pizzas</span></a></li><li><a class="big" href="galerie.html"><span>En images</span></a></li><li><a class="big" href="infos.html"><span>Nous trouver</span></a></li></ul>
-  <p class="foot">12, rue de la Providence<br>17220 La Jarrie</p>
+  <ul><li><a class="big" href="index.html" aria-current="page"><span>Accueil</span></a></li><li><a class="big" href="histoire.html"><span>Notre histoire</span></a></li><li><a class="big" href="carte.html"><span>Nos pizzas</span></a></li><li><a class="big" href="galerie.html"><span>En images</span></a></li><li><a class="big" href="infos.html"><span>Nous trouver</span></a></li></ul>
+  <div class="mm-cta"><a class="btn" href="carte.html"><span>Découvrir la carte</span></a><a class="btn creme" href="infos.html#commander"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Commander</span></a></div>
+  <p class="foot">12, rue de la Providence<br>17220 La Jarrie<br>Sur le parking d'Intermarché</p>
 </nav>
-
 <main>
-<!-- ============ HERO ============ -->
-<section class="hero" id="haut" data-nav="dark">
-    <h1 class="lg-hero" id="lgHero" aria-label="Pistache, pizzas à emporter"><span class="lg"><img class="a" src="assets/logo-arc-creme.svg" alt="" width="1500" height="747"><img class="w" src="assets/logo-mot-creme.svg" alt="" width="1500" height="747"><img class="u" src="assets/logo-trait-creme.svg" alt="" width="1500" height="747"></span></h1>
-  <div class="hero-top">
-    <div>
-      <p class="kicker eyebrow">La Jarrie · 17220<br>12, rue de la Providence</p>
-      <p class="hero-copy">Des pizzas faites avec amour, préparées à la commande et à emporter.<em>Alors, elle était bonne ?</em></p>
-    </div>
+<section class="hero" data-nav="dark">
+  <h1 class="lg-hero" id="lgHero"><span class="sr">Pistache, pizzeria artisanale à La Jarrie : pizzas à emporter</span><span class="lg" aria-hidden="true"><img class="a" src="assets/logo-arc-creme.svg" alt="" width="1500" height="747" fetchpriority="high"><img class="w" src="assets/logo-mot-creme.svg" alt="" width="1500" height="747" fetchpriority="high"><img class="u" src="assets/logo-trait-creme.svg" alt="" width="1500" height="747"></span></h1>
+  <div class="hero-txt">
+    <p class="eyebrow">La Jarrie · Pizzas à emporter</p>
+    <p class="hero-copy">Des pizzas artisanales, une pâte travaillée avec patience et des recettes généreuses préparées à la commande.</p>
+    <div class="hero-cta"><a class="btn" href="carte.html"><span>Découvrir la carte</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn creme" href="infos.html#commander"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Commander</span></a><a class="btn ghost" href="infos.html"><span>Horaires &amp; accès</span></a></div>
+    
   </div>
-
-  <div class="hero-pizza" id="heroPizza"><div></div></div>
-
-  <svg class="stamp" id="stamp" viewBox="0 0 200 200" aria-hidden="true">
-    <defs><path id="sc" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
-    <circle cx="100" cy="100" r="98" fill="#F5EBDD"/>
-    <circle cx="100" cy="100" r="91" fill="none" stroke="#3f4c2a" stroke-width="2"/>
-    <g class="ring"><text><textPath href="#sc">PIZZAS À EMPORTER • FAIT MAISON •</textPath></text></g>
-    <text x="100" y="107" text-anchor="middle" style="font:800 24px Montserrat,sans-serif;letter-spacing:.02em;fill:#3f4c2a">PISTACHE</text>
-    <path d="M62 119h76" stroke="#C44E35" stroke-width="3" stroke-linecap="round"/><path d="M72 127h56" stroke="#C44E35" stroke-width="2" stroke-linecap="round"/>
-  </svg>
-
-
-  <div class="hero-bottom">
-    <a class="btn mag" href="carte.html"><span>Voir la carte</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <a class="btn ghost mag" href="infos.html"><span>Horaires &amp; accès</span></a>
-    <div class="badge" id="statut"><i></i><span>Horaires…</span></div>
+  <div class="hero-pizza" id="heroPizza"><div role="img" aria-label="Illustration d'une pizza"></div>
+    <svg class="stamp" id="stamp" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="pc" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs><circle cx="100" cy="100" r="98" fill="#F5EBDD"/><circle cx="100" cy="100" r="92" fill="none" stroke="#6B7F4B" stroke-width="2"/><g class="ring"><text><textPath href="#pc">PIZZAS À EMPORTER • LA JARRIE • PIZZAS À EMPORTER • LA JARRIE •</textPath></text></g><text x="100" y="108" text-anchor="middle" style="font:800 26px Montserrat,sans-serif;letter-spacing:.04em" fill="#3f4c2a">PISTACHE</text><path d="M62 120q38 10 76 0" stroke="#C44E35" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
   </div>
 </section>
+<div class="marquee" aria-hidden="true"><div class="tk"><span>Pizzas à emporter</span><span>Artisanale</span><span>Préparées à la commande</span><span>Généreuse</span><span>Conviviale</span><span>La Jarrie</span><span>Pizzas à emporter</span><span>Artisanale</span><span>Préparées à la commande</span><span>Généreuse</span><span>Conviviale</span><span>La Jarrie</span><span>Pizzas à emporter</span><span>Artisanale</span><span>Préparées à la commande</span><span>Généreuse</span><span>Conviviale</span><span>La Jarrie</span><span>Pizzas à emporter</span><span>Artisanale</span><span>Préparées à la commande</span><span>Généreuse</span><span>Conviviale</span><span>La Jarrie</span></div></div>
 
-<div class="marquee" aria-hidden="true"><div class="tk" id="mq"></div></div>
-
-<!-- ============ MANIFESTE ============ -->
-<section class="manif" data-nav="light">
-  <div class="orn" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="oc" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><circle cx="100" cy="100" r="97" fill="none" stroke="#3f4c2a" stroke-width="2"/><text><textPath href="#oc">PÂTE MAISON • LONGUE FERMENTATION • FAIT MAIN •</textPath></text><g transform="translate(100 100)"><circle r="42" fill="#C44E35"/><circle r="34" fill="#F5EBDD"/><circle r="26" fill="#6B7F4B"/><path d="M-12-4Q0-16 12-4" stroke="#F5EBDD" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg></div>
-  <p class="kicker rv">Le parti pris</p>
-  <p class="big" id="manif">Chez Pistache, tout commence par la pâte. Un long repos, une farine choisie, des mains qui savent. Puis vient la générosité : de la tomate, du fromage, du basilic frais, et surtout l'envie de partager.</p>
-  <div class="sig rv"><svg class="brush-s" viewBox="0 0 200 20" aria-hidden="true"><path d="M3 11C40 3 80 17 120 9S175 4 197 10"/></svg><span class="script">Des pizzas faites avec amour.</span></div>
-</section>
-
-<!-- ============ RÉCIT DE LA PÂTE ============ -->
-<section class="story" id="pate" data-nav="dark">
-  <div class="story-in">
-    <div class="story-txt">
-      <span class="kicker">Notre pâte, en quatre gestes</span>
-      <div class="stk">
-        <article class="st"><span class="num">01</span><h2>On pétrit</h2><p>De la farine choisie, de l'eau, du sel et un peu de levain. Rien d'autre. Les mains font le reste.</p></article>
-        <article class="st"><span class="num">02</span><h2>On patiente</h2><p>La pâte se repose longuement. C'est elle qui donne une croûte légère, alvéolée, facile à digérer.</p></article>
-        <article class="st"><span class="num">03</span><h2>On garnit</h2><p>Une sauce tomate maison, de la mozzarella fondante, du basilic frais. Puis la générosité.</p></article>
-        <article class="st"><span class="num">04</span><h2>On cuit</h2><p>Une cuisson vive, une croûte dorée, croustillante dehors et moelleuse dedans. Servez chaud.</p></article>
-      </div>
-      <div class="prog"><i></i></div>
-    </div>
-    <div class="story-vis" id="storyVis"><div class="timer" id="timer">0 h</div></div>
+<section class="sec creme" data-nav="light" id="parti-pris">
+  <div class="pp-head">
+    <div class="rv"><span class="kicker k-tomate">Le parti pris</span><h2 class="h2" style="margin-top:.9rem">Du temps, du goût, de la générosité.</h2></div>
+    <p class="lead rv" style="--i:1">Pistache est une pizzeria artisanale installée à La Jarrie, en Charente-Maritime. Ici, les pizzas se préparent à la commande, et se dégustent à emporter.</p>
   </div>
+  <div class="pillars">
+    <article class="pil rv"><span class="no" aria-hidden="true">01</span><div class="ico"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#D7B48A"/><g fill="#F5EBDD"><circle cx="22" cy="24" r="3"/><circle cx="38" cy="20" r="2.5"/><circle cx="44" cy="36" r="3.5"/><circle cx="26" cy="42" r="3"/><circle cx="36" cy="46" r="2"/></g></svg></div><div><h3 class="h3">La pâte</h3><p>Une pâte travaillée avec patience, étape après étape.</p></div></article>
+    <article class="pil rv" style="--i:1"><span class="no" aria-hidden="true">02</span><div class="ico"><svg viewBox="0 0 64 64"><path d="M32 58C10 46 8 22 32 6c24 16 22 40 0 52z" fill="#6B7F4B"/><path d="M32 56V14M32 28l-10-8M32 38l11-8M32 46l-9-7" stroke="#3f4c2a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div><div><h3 class="h3">Les ingrédients</h3><p>Des ingrédients choisis avec soin, pour des recettes qui ont du goût.</p></div></article>
+    <article class="pil rv" style="--i:2"><span class="no" aria-hidden="true">03</span><div class="ico"><svg viewBox="0 0 64 64"><circle cx="32" cy="35" r="24" fill="#C44E35"/><path d="M32 12c-4 4-9 4-13 3 4 4 8 6 13 6s9-2 13-6c-4 1-9 1-13-3z" fill="#6B7F4B"/><path d="M20 30c2-6 6-9 10-10" stroke="#F5EBDD" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/></svg></div><div><h3 class="h3">La générosité</h3><p>Des pizzas généreuses, préparées à la commande, pour partager sans compter.</p></div></article>
+  </div>
+  <div class="pp-foot rv"><a class="lnk" href="histoire.html">Découvrir notre histoire <svg width='18' height='18' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </section>
 
-<!-- ============ SIGNATURE ============ -->
-<section class="sign" data-nav="dark">
+<section class="sec vert sign" data-nav="dark">
   <div class="sign-in">
     <div>
-      <span class="kicker rv">La signature de la maison</span>
-      <h2 id="signH"><span><i>La</i></span><span><i>Pistache</i></span></h2>
-      <p class="rv">Une crème de pistache, de la mortadelle fondante, une burrata entière et des éclats de pistaches. Notre pizza fétiche, celle qui a donné son nom à la maison.</p>
-      <div class="prix rv">16 € <span class="script">à goûter au moins une fois</span></div>
+      <span class="kicker k-sable rv">La signature de la maison</span>
+      <h2 class="h2 rv" style="--i:1;font-size:clamp(2.4rem,7vw,6rem)">La Pistache</h2>
+      <p class="txt rv" style="--i:2">Notre pizza signature, celle qui porte le nom de la maison. Retrouvez-la sur la carte.</p>
+      <a class="btn rv" style="--i:3" href="carte.html#la-pistache"><span>Voir La Pistache</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
-    <div class="sign-pizza" id="signPizza"><div></div></div>
+    <div class="sign-vis rv" aria-hidden="true"><svg class='big' viewBox="0 0 64 64"><ellipse cx="32" cy="34" rx="20" ry="25" fill="#D7B48A"/><ellipse cx="32" cy="36" rx="13" ry="18" fill="#9BC06A"/><path d="M32 20v32" stroke="#6F9A3F" stroke-width="2.5" opacity=".6"/><path d="M26 14c2-5 10-5 12 0" stroke="#B89460" stroke-width="3" fill="none" stroke-linecap="round"/></svg><svg class='nut' viewBox="0 0 64 64"><ellipse cx="32" cy="34" rx="20" ry="25" fill="#D7B48A"/><ellipse cx="32" cy="36" rx="13" ry="18" fill="#9BC06A"/><path d="M32 20v32" stroke="#6F9A3F" stroke-width="2.5" opacity=".6"/><path d="M26 14c2-5 10-5 12 0" stroke="#B89460" stroke-width="3" fill="none" stroke-linecap="round"/></svg><svg class='nut' viewBox="0 0 64 64"><ellipse cx="32" cy="34" rx="20" ry="25" fill="#D7B48A"/><ellipse cx="32" cy="36" rx="13" ry="18" fill="#9BC06A"/><path d="M32 20v32" stroke="#6F9A3F" stroke-width="2.5" opacity=".6"/><path d="M26 14c2-5 10-5 12 0" stroke="#B89460" stroke-width="3" fill="none" stroke-linecap="round"/></svg><svg class='nut' viewBox="0 0 64 64"><ellipse cx="32" cy="34" rx="20" ry="25" fill="#D7B48A"/><ellipse cx="32" cy="36" rx="13" ry="18" fill="#9BC06A"/><path d="M32 20v32" stroke="#6F9A3F" stroke-width="2.5" opacity=".6"/><path d="M26 14c2-5 10-5 12 0" stroke="#B89460" stroke-width="3" fill="none" stroke-linecap="round"/></svg><svg class='nut' viewBox="0 0 64 64"><ellipse cx="32" cy="34" rx="20" ry="25" fill="#D7B48A"/><ellipse cx="32" cy="36" rx="13" ry="18" fill="#9BC06A"/><path d="M32 20v32" stroke="#6F9A3F" stroke-width="2.5" opacity=".6"/><path d="M26 14c2-5 10-5 12 0" stroke="#B89460" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
   </div>
 </section>
 
-<!-- ============ À EMPORTER ============ -->
-<section class="kraft" data-nav="light">
-  <div class="kraft-in">
+<section class="sec kraft" data-nav="light">
+  <div class="kr-in">
     <div>
-      <h2 id="kraftH"><span><i>À</i></span><span><i>emporter</i></span></h2>
-      <p class="rv">Votre pizza est préparée à la commande, glissée dans sa boîte Pistache et prête à être savourée chez vous, au bureau ou sur le pouce. Chaude, dorée, généreuse.</p>
-      <a class="btn mag rv" href="infos.html"><span>Passer nous voir</span></a>
+      <span class="kicker k-tomate rv">Pizzas à emporter à La Jarrie</span>
+      <h2 class="h2 rv" style="--i:1;margin-top:.9rem">À emporter</h2>
+      <p class="txt rv" style="--i:2">Votre pizza est préparée à la commande, glissée dans sa boîte Pistache et prête à être savourée chez vous, au bureau ou sur le pouce.</p>
+      <div class="kr-loc rv" style="--i:3"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>12, rue de la Providence, La Jarrie</span><span class="chip">Sur le parking d'Intermarché</span></div>
+      <div class="kr-btns rv" style="--i:4"><a class="btn" href="infos.html"><span>Horaires &amp; infos pratiques</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn clair" href="infos.html#commander"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Commander</span></a></div>
     </div>
-    <div class="box-wrap">
-      <div class="box" id="box">
-        <div class="sticker">Fait<br>maison<br>★</div>
-        <img class="boxlogo" src="assets/logo-vert.svg" alt="Pistache, pizzas à emporter" width="1500" height="747" loading="lazy">
-      </div>
-    </div>
+    <div class="box-wrap rv"><div class="box"><div class="sticker" aria-hidden="true">À<br>emporter<br>★</div><img class="boxlogo" src="assets/logo-vert.svg" alt="Boîte à pizza Pistache" width="1500" height="747" loading="lazy"></div></div>
   </div>
-  <div class="hand script" id="hand" aria-hidden="true">Alors, elle était bonne ?</div>
+  <p class="hand script rv" aria-hidden="true">Alors, elle était bonne ?</p>
 </section>
 
-<section class="more" data-nav="dark"><div class="more-in"><span class="kicker">Et maintenant ?</span><div class="more-links"><a class="more-a" href="histoire.html"><span>Notre histoire</span><i>→</i></a><a class="more-a" href="carte.html"><span>Nos pizzas</span><i>→</i></a><a class="more-a" href="galerie.html"><span>En images</span><i>→</i></a><a class="more-a" href="infos.html"><span>Nous trouver</span><i>→</i></a></div></div></section>
+<section class="cta" data-nav="dark"><span class="kicker">Une envie de pizza ?</span><h2 class="h2">On vous prépare ça.</h2><div class="btns"><a class="btn creme" href="carte.html"><span>Découvrir la carte</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="infos.html#commander"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Commander</span></a></div></section>
 </main>
-
 <footer data-nav="dark">
-  <div class="damier sombre"></div>
+  <div class="damier sombre" aria-hidden="true"></div>
   <div class="f-top">
-    <div><h4>Pistache</h4><p>Pizzas à emporter<br>12, rue de la Providence<br>17220 La Jarrie</p></div>
-    <div><h4>Explorer</h4><p><a href="histoire.html">Notre histoire</a><br><a href="carte.html">Nos pizzas</a><br><a href="galerie.html">En images</a></p></div>
-    <div><h4>Passer commande</h4><p>Toutes nos pizzas sont à emporter.<br><a href="infos.html">Voir les horaires</a></p></div>
+    <div><h4>Pistache</h4><p>Pizzeria artisanale · pizzas à emporter<br>12, rue de la Providence<br>17220 La Jarrie<br>Sur le parking d'Intermarché</p></div>
+    <div><h4>Explorer</h4><p><a href="index.html">Accueil</a><br><a href="histoire.html">Notre histoire</a><br><a href="carte.html">Nos pizzas</a><br><a href="galerie.html">En images</a><br><a href="infos.html">Nous trouver</a></p></div>
+    <div><h4>Commander</h4><p>Toutes nos pizzas sont à emporter.<br><a href="infos.html#commander">Comment commander</a></p></div>
   </div>
-  <div class="f-logo"><img src="assets/logo-creme.svg" alt="Pistache, pizzas à emporter" width="1500" height="747" loading="lazy"></div>
-  <div class="f-bar"><span>© 2026 Pistache · <span class="f-legal"><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></span></span><span class="script">Des pizzas faites avec amour.</span><a href="#haut" data-t>Retour en haut ↑</a></div>
+  <div class="f-logo"><img src="assets/logo-creme.svg" alt="Pistache, pizzas à emporter à La Jarrie" width="1500" height="747" loading="lazy"></div>
+  <div class="f-bar"><span>© 2026 Pistache · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></span><span class="script">Des pizzas faites avec amour.</span><a href="#top">Retour en haut ↑</a></div>
 </footer>
-
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
-<script src="main.js"></script>
+<div class="mbar"><a class="btn" href="carte.html"><span>Nos pizzas</span></a><a class="btn creme" href="infos.html#commander"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Commander</span></a></div>
+<script src="main.js" defer></script>
 </body>
 </html>
