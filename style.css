@@ -388,3 +388,4 @@ html.anim .stamp{animation:stp .9s var(--ease) 1.6s both}
 .cta-tel{margin-top:1.2rem;font-weight:700;font-size:clamp(1.3rem,3vw,1.9rem)}
 .cta-tel a{text-decoration:none}
 .box-i .tel{margin:1.2rem 0 0}
+.box-i .chip{color:var(--tomate);background:rgba(196,78,53,.12)}
