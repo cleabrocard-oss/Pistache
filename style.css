@@ -299,8 +299,6 @@ body.sub .cats{top:0}
 .horaires li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.8rem .2rem;border-bottom:1.5px dotted rgba(63,76,42,.4);font-weight:600}
 .horaires li span:first-child{font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--vert-f)}
 .horaires li.ferme span:last-child{color:var(--tomate);font-weight:800}
-.horaires li.today{background:var(--vert-f);color:var(--creme);border-radius:12px;padding:.8rem 1rem;border-bottom-color:transparent;margin:.2rem 0}
-.horaires li.today span:first-child{color:var(--creme)}
 .soon{display:grid;gap:.6rem;justify-items:start;color:#5b6046;line-height:1.6}
 .soon svg{width:44px;height:44px;color:var(--vert-f)}
 .cmd{margin-top:clamp(1.2rem,3vw,2.4rem);scroll-margin-top:5rem}
@@ -363,6 +361,8 @@ html.anim .stamp{animation:stp .9s var(--ease) 1.6s both}
 /* ---------- Téléphone ---------- */
 @media(max-width:620px){
   :root{--sec:3.6rem}
+  .horaires li{flex-direction:column;align-items:flex-start;gap:.15rem}
+  .horaires li.ferme{flex-direction:row;align-items:baseline}
   .pz-grid{grid-template-columns:1fr}
   .pz .slot{aspect-ratio:16/10}
   .gal-grid{grid-template-columns:repeat(2,1fr)}

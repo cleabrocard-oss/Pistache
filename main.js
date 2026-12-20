@@ -132,7 +132,6 @@
     const f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
     const g = t => f.find(p => p.type === t).value;
     const d = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(g('weekday')), now = (+g('hour') % 24) * 60 + +g('minute');
-    const row = $$('#hor li')[(d + 6) % 7]; if (row) row.classList.add('today');
     const fm = m => `${Math.floor(m / 60)}h${String(m % 60).padStart(2, '0')}`;
     const sl = H[(d + 6) % 7] || [], op = sl.find(s => now >= s[0] && now < s[1]), st = $('#statut');
     if (st) {
