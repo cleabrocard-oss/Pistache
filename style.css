@@ -304,10 +304,6 @@ body.sub .cats{top:0}
 .soon{display:grid;gap:.6rem;justify-items:start;color:#5b6046;line-height:1.6}
 .soon svg{width:44px;height:44px;color:var(--vert-f)}
 .cmd{margin-top:clamp(1.2rem,3vw,2.4rem);scroll-margin-top:5rem}
-.cmd ol{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2vw,1.6rem);margin-top:1.4rem;counter-reset:s}
-.cmd li{counter-increment:s;position:relative;padding:1.2rem 1.3rem 1.3rem;border-radius:18px;background:var(--creme);line-height:1.5}
-.cmd li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--tomate);color:#fff;font-weight:800;margin-bottom:.8rem}
-.cmd li b{display:block;text-transform:uppercase;letter-spacing:.03em;color:var(--vert-f);margin-bottom:.2rem}
 .awning{position:relative;height:clamp(40px,5.4vw,62px);background:repeating-linear-gradient(90deg,var(--vert) 0 var(--s),var(--papier) var(--s) calc(var(--s)*2));--s:clamp(28px,4.2vw,52px);margin-bottom:var(--s)}
 .awning::after{content:"";position:absolute;left:0;right:0;top:100%;height:var(--s);background:repeating-linear-gradient(90deg,var(--vert) 0 var(--s),var(--papier) var(--s) calc(var(--s)*2));-webkit-mask:radial-gradient(circle var(--s) at calc(var(--s)*.5) 0,#000 98%,transparent 100%) 0 0/var(--s) var(--s) repeat-x;mask:radial-gradient(circle var(--s) at calc(var(--s)*.5) 0,#000 98%,transparent 100%) 0 0/var(--s) var(--s) repeat-x}
 
@@ -358,7 +354,6 @@ html.anim .stamp{animation:stp .9s var(--ease) 1.6s both}
   .steps{grid-template-columns:repeat(2,1fr);row-gap:2.2rem}
   .steps::before{display:none}
   .ing-grid{grid-template-columns:repeat(2,1fr)}
-  .cmd ol{grid-template-columns:1fr}
   .f-top{grid-template-columns:1fr 1fr}
   .sign-vis{max-width:380px}
   .pil{flex-direction:row;align-items:flex-start;gap:1.2rem}
