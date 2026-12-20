@@ -76,7 +76,30 @@
   const bodyOf = (p, charOp = 1) => `<g class="p-crust">${p.crust}</g><g class="p-sauce">${p.sauce}</g><g class="p-cheese">${p.cheese}</g><g class="p-tops">${p.tops.join('')}</g><g class="p-char" style="opacity:${charOp}">${p.char}</g>`;
   const pizzaSVG = (o, pf, extra = '') => { const p = pizzaParts(o, pf); return `<svg viewBox="0 0 400 400" aria-hidden="true" ${extra}>${p.defs}${bodyOf(p)}</svg>`; };
   const heroBox = $('#heroPizza>div');
-  if (heroBox) heroBox.innerHTML = pizzaSVG({ base: 'tomate', seed: 5, tops: [['pep', 9], ['mush', 5], ['basil', 6], ['olive', 5]] }, 'h');
+  const PZ = { base: 'tomate', seed: 5, tops: [['pep', 9], ['mush', 5], ['basil', 6], ['olive', 5]] };
+  const N = 8; let slices = null;
+  if (heroBox) heroBox.innerHTML = '<div class="pz-whole">' + pizzaSVG(PZ, 'h') + '</div><div class="pz-slices" aria-hidden="true"></div>';
+  /* découpe en parts : créée au premier défilement, puis les parts s'écartent */
+  const buildSlices = () => {
+    const wrap = $('.pz-slices', heroBox); slices = [];
+    for (let i = 0; i < N; i++) {
+      const a0 = (i / N) * 360 - 90 - .4, a1 = ((i + 1) / N) * 360 - 90 + .4, pts = ['50% 50%'];
+      for (let k = 0; k <= 2; k++) { const a = (a0 + (a1 - a0) * k / 2) * Math.PI / 180; pts.push((50 + 75 * Math.cos(a)).toFixed(2) + '% ' + (50 + 75 * Math.sin(a)).toFixed(2) + '%'); }
+      const d = document.createElement('div'); d.className = 'slice';
+      d.style.clipPath = 'polygon(' + pts.join(',') + ')';
+      d.innerHTML = pizzaSVG(PZ, 'h' + i);
+      d._m = ((i + .5) / N) * 2 * Math.PI - Math.PI / 2; d._s = i % 2 ? 1 : -1;
+      wrap.appendChild(d); slices.push(d);
+    }
+  };
+  const sliceTo = p => {
+    if (!heroBox || !anim) return;
+    if (p > .004 && !slices) buildSlices();
+    heroBox.classList.toggle('sliced', p > .004);
+    if (!slices) return;
+    const e = p * p * (3 - 2 * p);
+    slices.forEach(d => { d.style.transform = 'translate(' + (Math.cos(d._m) * e * 34).toFixed(2) + '%,' + (Math.sin(d._m) * e * 34).toFixed(2) + '%) rotate(' + (d._s * e * 16).toFixed(2) + 'deg)'; });
+  };
 
   /* ---------- Photos : s'affichent seulement si le fichier existe ---------- */
   $$('img[data-ph]').forEach(i => {
@@ -101,7 +124,7 @@
     nav.classList.toggle('show-logo', y > innerHeight * .8);
     nav.classList.toggle('hide', !root.classList.contains('menu-open') && y > last && y > 500);
     last = y; tick = false;
-    if (heroBox && anim && y < innerHeight * 1.2) heroBox.style.transform = `translateY(${y * .06}px) rotate(${y * .05}deg)`;
+    sliceTo(Math.min(1, y / (innerHeight * .6)));
   };
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
