@@ -90,7 +90,6 @@ body.home #nav.show-logo .logo,body.home.menu-open #nav .logo{opacity:1;pointer-
 /* barre d'action mobile */
 .mbar{display:none}
 @media(max-width:860px){
-  body{padding-bottom:calc(5rem + env(safe-area-inset-bottom))}
   .mbar{position:fixed;left:0;right:0;bottom:0;z-index:95;display:grid;grid-template-columns:1fr 1fr;gap:.6rem;padding:.6rem var(--pad) calc(.6rem + env(safe-area-inset-bottom));background:rgba(107,127,75,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 -8px 24px -12px rgba(0,0,0,.4)}
   .mbar .btn{min-height:50px;padding:.7rem 1rem;box-shadow:none}
   .menu-open .mbar{display:none}
