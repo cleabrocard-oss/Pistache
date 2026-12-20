@@ -96,8 +96,8 @@ body.home #nav.show-logo .logo,body.home.menu-open #nav .logo{opacity:1;pointer-
 }
 
 /* ---------- Hero ---------- */
-.hero{position:relative;min-height:100vh;min-height:100svh;background:var(--vert);color:var(--creme);overflow:hidden;padding:6.2rem var(--pad) 3rem;display:flex;flex-direction:column;--lw:min(54vw,78vh);--pz:min(56vh,42vw)}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 72% 48%,rgba(255,255,255,.16),transparent 70%),radial-gradient(90% 60% at 0% 100%,rgba(0,0,0,.16),transparent 70%);pointer-events:none}
+.hero{position:relative;min-height:100vh;min-height:100svh;background:var(--vert);color:var(--creme);overflow:hidden;padding:6.2rem var(--pad) 3rem;display:flex;flex-direction:column;--lw:min(54vw,78vh);--pz:min(40vh,30vw)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 72% 48%,rgba(255,255,255,.16),transparent 70%);pointer-events:none}
 .lg-hero{position:relative;z-index:2;width:var(--lw)}
 .lg{position:relative;display:block;aspect-ratio:1500/747;width:100%}
 .lg img{position:absolute;inset:0;width:100%;height:100%}
@@ -112,28 +112,17 @@ body.home #nav.show-logo .logo,body.home.menu-open #nav .logo{opacity:1;pointer-
 .hero-pizza{position:absolute;z-index:3;right:calc(var(--pad) + 1vw);top:15vh;width:var(--pz);aspect-ratio:1}
 .hero-pizza>div{width:100%;height:100%;filter:drop-shadow(0 4vh 5vh rgba(20,28,10,.35));will-change:transform}
 .hero-pizza>div svg{width:100%;height:100%}
-.stamp{position:absolute;z-index:5;left:-6%;bottom:2%;width:clamp(92px,9.5vw,140px);transform:rotate(-10deg);filter:drop-shadow(0 8px 14px rgba(0,0,0,.25))}
-.stamp .ring{transform-origin:100px 100px;animation:spin 26s linear infinite}
-.stamp text{font:700 15px "Montserrat",sans-serif;letter-spacing:.2em;fill:var(--vert-f)}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:860px){
-  .hero{min-height:0;padding:5.4rem var(--pad) 2.2rem;--lw:100%;--pz:86vw}
+  .hero{min-height:0;padding:5.4rem var(--pad) 2.2rem;--lw:100%;--pz:58vw}
   .hero-txt{max-width:none;margin-top:1rem}
   .hero-copy{font-size:1rem;margin-top:.7rem}
   .hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1.4rem}
   .hero-cta .btn:first-child{grid-column:1/-1}
   .hero-cta .btn{padding:.85rem .8rem;letter-spacing:.09em}
-  .hero-pizza{position:relative;right:auto;top:auto;margin:1.8rem -14vw -3rem auto}
-  .stamp{left:2%;bottom:6%;width:84px}
+  .hero-pizza{position:relative;right:auto;top:auto;margin:1.4rem -8vw -1rem auto}
 }
 
-/* ---------- Bandeau ---------- */
-.marquee{position:relative;z-index:6;background:var(--tomate);color:var(--creme);overflow:hidden;white-space:nowrap;padding:.95rem 0;transform:rotate(-1.2deg);margin:-1.2rem -3rem 0;box-shadow:0 10px 30px -12px rgba(0,0,0,.4)}
-.marquee .tk{display:inline-flex;animation:mq 32s linear infinite}
-.marquee:hover .tk{animation-play-state:paused}
-.marquee span{font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:clamp(.78rem,1.2vw,1rem);padding:0 1.3rem;display:inline-flex;align-items:center;gap:2.6rem}
-.marquee span::after{content:"";width:.7em;height:.7em;background:var(--creme);clip-path:polygon(50% 0,62% 38%,100% 38%,69% 60%,81% 100%,50% 75%,19% 100%,31% 60%,0 38%,38% 38%)}
-@keyframes mq{to{transform:translateX(-25%)}}
 
 /* ---------- Sections : bases ---------- */
 .sec{padding:var(--sec) var(--pad)}
@@ -338,13 +327,11 @@ html.anim .lg-hero .u{animation:wipe 1s var(--ease) 1s both}
 html.anim .hero-txt>*{animation:up 1.1s var(--ease) both}
 html.anim .hero-txt>:nth-child(1){animation-delay:.7s}html.anim .hero-txt>:nth-child(2){animation-delay:.8s}html.anim .hero-txt>:nth-child(3){animation-delay:.95s}html.anim .hero-txt>:nth-child(4){animation-delay:1.1s}
 html.anim .hero-pizza>div{animation:pz 1.9s var(--ease) .15s both}
-html.anim .stamp{animation:stp .9s var(--ease) 1.6s both}
 @keyframes rise{from{opacity:0;clip-path:inset(100% 0 0 0);transform:translateY(8%)}to{opacity:1;clip-path:inset(0);transform:none}}
 @keyframes wipe{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0)}}
 @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes pz{from{opacity:0;transform:scale(.6) rotate(-120deg)}to{opacity:1;transform:none}}
-@keyframes stp{from{opacity:0;transform:scale(2) rotate(-70deg)}to{opacity:1;transform:rotate(-10deg)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marquee .tk,.stamp .ring}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* ---------- Tablette ---------- */
 @media(max-width:1000px){
@@ -388,3 +375,10 @@ html.anim .stamp{animation:stp .9s var(--ease) 1.6s both}
 .cta-tel a{text-decoration:none}
 .box-i .tel{margin:1.2rem 0 0}
 .box-i .chip{color:var(--tomate);background:rgba(196,78,53,.12)}
+
+.badge.soon-b i{background:var(--tomate);box-shadow:0 0 0 4px rgba(196,78,53,.25)}
+.open-note{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1rem;padding:.55rem 1rem;border-radius:999px;background:rgba(196,78,53,.12);color:var(--tomate);font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.open-note i{width:9px;height:9px;border-radius:50%;background:var(--tomate)}
+.wave{position:relative;z-index:6;background:var(--vert);margin-top:-1px;line-height:0}
+.wave svg{display:block;width:100%;height:clamp(50px,8vw,110px)}
+.wave .w1{fill:var(--tomate)}.wave .w2{fill:var(--creme)}
