@@ -102,25 +102,6 @@
   };
 
 
-  /* ---------- Pizza sur le côté : descend et roule pendant le défilement, croquée peu à peu ---------- */
-  const sideEl = $('#sidepz');
-  const SB = [[28, 150], [-14, 160], [205, 150], [118, 160], [162, 150], [250, 155], [75, 150], [320, 155]].map(a => [200 + 188 * Math.cos(a[0] * Math.PI / 180), 200 + 188 * Math.sin(a[0] * Math.PI / 180), 44 + (a[1] % 7) * 2]);
-  let sideC = null;
-  if (sideEl) {
-    const inner = pizzaSVG(PZ, 's').replace('<svg viewBox="0 0 400 400" aria-hidden="true" ', '<svg x="0" y="0" width="400" height="400" viewBox="0 0 400 400" ');
-    sideEl.innerHTML = '<svg viewBox="0 0 400 400" aria-hidden="true"><defs><mask id="sm" maskUnits="userSpaceOnUse" x="-20" y="-20" width="440" height="440"><rect x="-20" y="-20" width="440" height="440" fill="#fff"/>' + SB.map(b => '<circle cx="' + b[0].toFixed(1) + '" cy="' + b[1].toFixed(1) + '" r="0" fill="#000"/>').join('') + '</mask></defs><g mask="url(#sm)">' + inner + '</g></svg>';
-    sideC = $$('#sm circle');
-  }
-  const sideTo = () => {
-    if (!sideEl || !sideC || !anim) return;
-    const H = innerHeight, max = Math.max(1, document.documentElement.scrollHeight - H), y = scrollY, p = Math.min(1, y / max);
-    const sz = sideEl.offsetWidth, start = H * .5, q = Math.max(0, Math.min(1, (y - start) / Math.max(1, max - start)));
-    const top = H * .1 + q * (H - sz - H * .2);
-    sideEl.style.transform = 'translate3d(0,' + top.toFixed(1) + 'px,0) rotate(' + (y * .22).toFixed(1) + 'deg)';
-    sideEl.style.opacity = Math.max(0, Math.min(1, (y - H * .35) / (H * .25))).toFixed(2);
-    sideC.forEach((c, i) => { const t = Math.max(0, Math.min(1, (p - (.1 + i * .1)) / .09)); c.setAttribute('r', (SB[i][2] * (1 - Math.pow(1 - t, 3))).toFixed(1)); });
-  };
-
   /* ---------- Photos : s'affichent seulement si le fichier existe ---------- */
   $$('img[data-ph]').forEach(i => {
     i.addEventListener('load', () => i.classList.add('ok'));
@@ -145,7 +126,6 @@
     nav.classList.toggle('hide', !root.classList.contains('menu-open') && y > last && y > 500);
     last = y; tick = false;
     sliceTo(Math.min(1, y / (innerHeight * .6)));
-    sideTo();
   };
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
