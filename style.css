@@ -115,6 +115,7 @@ body.home #nav.show-logo .logo,body.home.menu-open #nav .logo{opacity:1;pointer-
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:860px){
   .hero{min-height:0;padding:5.2rem var(--pad) 0;--lw:74%;--pz:60vw}
+  .lg-hero{margin-left:auto;margin-right:auto}
   .hero-txt{max-width:none;margin-top:1rem}
   .hero-copy{font-size:1rem;margin-top:.7rem}
   .hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1.4rem}
