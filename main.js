@@ -102,23 +102,23 @@
   };
 
 
-  /* ---------- Une part de pizza qui se fait croquer pendant le défilement ---------- */
-  const biteSec = $('#bite'), biteVis = $('#biteVis');
-  const BITES = [[30, 10, 11], [70, 10, 11], [50, 5, 12], [40, 22, 12], [60, 22, 12], [50, 30, 12], [44, 38, 10], [56, 38, 10], [50, 46, 11]];
-  let biteC = null;
-  if (biteVis) {
-    const a0 = -90 - 27, a1 = -90 + 27, P = a => [50 + 62 * Math.cos(a * Math.PI / 180), 50 + 62 * Math.sin(a * Math.PI / 180)];
-    const pts = [[50, 50], P(a0), P((a0 + a1) / 2), P(a1)].map(p => p.map(v => v.toFixed(1)).join(',')).join(' ');
-    const inner = pizzaSVG(PZ, 'b').replace('<svg viewBox="0 0 400 400" aria-hidden="true" ', '<svg x="0" y="0" width="100" height="100" viewBox="0 0 400 400" ');
-    biteVis.innerHTML = '<svg viewBox="24 0 52 53" aria-hidden="true"><defs><clipPath id="bw"><polygon points="' + pts + '"/></clipPath><mask id="bm" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/>' + BITES.map(b => '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="0" fill="#000"/>').join('') + '</mask></defs><g id="bg" mask="url(#bm)"><g clip-path="url(#bw)">' + inner + '</g></g></svg>';
-    biteC = $$('#bm circle');
+  /* ---------- Pizza sur le côté : descend et roule pendant le défilement, croquée peu à peu ---------- */
+  const sideEl = $('#sidepz');
+  const SB = [[28, 150], [-14, 160], [205, 150], [118, 160], [162, 150], [250, 155], [75, 150], [320, 155]].map(a => [200 + 188 * Math.cos(a[0] * Math.PI / 180), 200 + 188 * Math.sin(a[0] * Math.PI / 180), 44 + (a[1] % 7) * 2]);
+  let sideC = null;
+  if (sideEl) {
+    const inner = pizzaSVG(PZ, 's').replace('<svg viewBox="0 0 400 400" aria-hidden="true" ', '<svg x="0" y="0" width="400" height="400" viewBox="0 0 400 400" ');
+    sideEl.innerHTML = '<svg viewBox="0 0 400 400" aria-hidden="true"><defs><mask id="sm" maskUnits="userSpaceOnUse" x="-20" y="-20" width="440" height="440"><rect x="-20" y="-20" width="440" height="440" fill="#fff"/>' + SB.map(b => '<circle cx="' + b[0].toFixed(1) + '" cy="' + b[1].toFixed(1) + '" r="0" fill="#000"/>').join('') + '</mask></defs><g mask="url(#sm)">' + inner + '</g></svg>';
+    sideC = $$('#sm circle');
   }
-  const biteTo = () => {
-    if (!biteSec || !biteC || !anim) return;
-    const r = biteSec.getBoundingClientRect(), p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight)));
-    biteC.forEach((c, i) => { const t = Math.max(0, Math.min(1, (p - (.05 + i * .09)) / .11)); c.setAttribute('r', (BITES[i][2] * (1 - Math.pow(1 - t, 3))).toFixed(2)); });
-    biteVis.style.transform = 'rotate(' + (-p * 7).toFixed(2) + 'deg) translateY(' + (p * -3).toFixed(2) + '%)';
-    biteSec.classList.toggle('done', p > .93);
+  const sideTo = () => {
+    if (!sideEl || !sideC || !anim) return;
+    const H = innerHeight, max = Math.max(1, document.documentElement.scrollHeight - H), y = scrollY, p = Math.min(1, y / max);
+    const sz = sideEl.offsetWidth, start = H * .5, q = Math.max(0, Math.min(1, (y - start) / Math.max(1, max - start)));
+    const top = H * .1 + q * (H - sz - H * .2);
+    sideEl.style.transform = 'translate3d(0,' + top.toFixed(1) + 'px,0) rotate(' + (y * .22).toFixed(1) + 'deg)';
+    sideEl.style.opacity = Math.max(0, Math.min(1, (y - H * .35) / (H * .25))).toFixed(2);
+    sideC.forEach((c, i) => { const t = Math.max(0, Math.min(1, (p - (.1 + i * .1)) / .09)); c.setAttribute('r', (SB[i][2] * (1 - Math.pow(1 - t, 3))).toFixed(1)); });
   };
 
   /* ---------- Photos : s'affichent seulement si le fichier existe ---------- */
@@ -145,7 +145,7 @@
     nav.classList.toggle('hide', !root.classList.contains('menu-open') && y > last && y > 500);
     last = y; tick = false;
     sliceTo(Math.min(1, y / (innerHeight * .6)));
-    biteTo();
+    sideTo();
   };
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
