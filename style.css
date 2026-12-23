@@ -96,7 +96,7 @@ body.home #nav.show-logo .logo,body.home.menu-open #nav .logo{opacity:1;pointer-
 }
 
 /* ---------- Hero ---------- */
-.hero{position:relative;min-height:100vh;min-height:100svh;background:var(--vert);color:var(--creme);overflow:hidden;padding:6.2rem var(--pad) calc(var(--wh) + 2.5rem);display:flex;flex-direction:column;--lw:min(54vw,78vh);--pz:min(58vh,42vw);--wh:clamp(54px,8vw,110px)}
+.hero{position:relative;min-height:100vh;min-height:100svh;background:var(--vert);color:var(--creme);overflow:hidden;padding:6.2rem var(--pad) 3rem;display:flex;flex-direction:column;--lw:min(54vw,78vh);--pz:min(58vh,42vw);--wh:clamp(54px,8vw,110px)}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 72% 48%,rgba(255,255,255,.16),transparent 70%);pointer-events:none}
 .lg-hero{position:relative;z-index:2;width:var(--lw)}
 .lg{position:relative;display:block;aspect-ratio:1500/747;width:100%}
@@ -389,3 +389,19 @@ html.anim .hero-pizza>div{animation:pz 1.9s var(--ease) .15s both}
 .sliced .pz-whole{visibility:hidden}
 .sliced .pz-slices{display:block}
 .slice{position:absolute;inset:0;will-change:transform}
+
+/* ---------- Icônes de pizzas ---------- */
+.pz-id{display:flex;align-items:center;gap:.7rem;min-width:0}
+.pz-ico{flex:none;width:42px;height:42px;display:block}
+.pz-ico svg{width:100%;height:100%}
+/* ---------- La part croquée ---------- */
+.bite{position:relative;background:var(--creme);color:var(--vert)}
+.bite-stick{display:grid;justify-items:center;align-content:center;gap:1rem;padding:var(--sec) var(--pad);text-align:center}
+.bite-vis{width:min(80vw,440px);aspect-ratio:52/53;transform-origin:50% 100%;filter:drop-shadow(0 18px 22px rgba(107,127,75,.35))}
+.bite-vis svg{width:100%;height:100%;overflow:visible}
+.bite-cap{font-size:clamp(2.4rem,7vw,4.2rem);color:var(--tomate);opacity:1;min-height:1.2em}
+html.anim .bite{height:280vh}
+html.anim .bite-stick{position:sticky;top:0;height:100vh;height:100svh;padding-top:4.5rem;padding-bottom:2rem}
+html.anim .bite-vis{width:min(80vw,58vh)}
+html.anim .bite-cap{opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s var(--ease)}
+html.anim .bite.done .bite-cap{opacity:1;transform:none}

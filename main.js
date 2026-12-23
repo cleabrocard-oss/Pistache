@@ -101,6 +101,26 @@
     slices.forEach(d => { d.style.transform = 'translate(' + (Math.cos(d._m) * e * 34).toFixed(2) + '%,' + (Math.sin(d._m) * e * 34).toFixed(2) + '%) rotate(' + (d._s * e * 16).toFixed(2) + 'deg)'; });
   };
 
+
+  /* ---------- Une part de pizza qui se fait croquer pendant le défilement ---------- */
+  const biteSec = $('#bite'), biteVis = $('#biteVis');
+  const BITES = [[30, 10, 11], [70, 10, 11], [50, 5, 12], [40, 22, 12], [60, 22, 12], [50, 30, 12], [44, 38, 10], [56, 38, 10], [50, 46, 11]];
+  let biteC = null;
+  if (biteVis) {
+    const a0 = -90 - 27, a1 = -90 + 27, P = a => [50 + 62 * Math.cos(a * Math.PI / 180), 50 + 62 * Math.sin(a * Math.PI / 180)];
+    const pts = [[50, 50], P(a0), P((a0 + a1) / 2), P(a1)].map(p => p.map(v => v.toFixed(1)).join(',')).join(' ');
+    const inner = pizzaSVG(PZ, 'b').replace('<svg viewBox="0 0 400 400" aria-hidden="true" ', '<svg x="0" y="0" width="100" height="100" viewBox="0 0 400 400" ');
+    biteVis.innerHTML = '<svg viewBox="24 0 52 53" aria-hidden="true"><defs><clipPath id="bw"><polygon points="' + pts + '"/></clipPath><mask id="bm" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/>' + BITES.map(b => '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="0" fill="#000"/>').join('') + '</mask></defs><g id="bg" mask="url(#bm)"><g clip-path="url(#bw)">' + inner + '</g></g></svg>';
+    biteC = $$('#bm circle');
+  }
+  const biteTo = () => {
+    if (!biteSec || !biteC || !anim) return;
+    const r = biteSec.getBoundingClientRect(), p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight)));
+    biteC.forEach((c, i) => { const t = Math.max(0, Math.min(1, (p - (.05 + i * .09)) / .11)); c.setAttribute('r', (BITES[i][2] * (1 - Math.pow(1 - t, 3))).toFixed(2)); });
+    biteVis.style.transform = 'rotate(' + (-p * 7).toFixed(2) + 'deg) translateY(' + (p * -3).toFixed(2) + '%)';
+    biteSec.classList.toggle('done', p > .93);
+  };
+
   /* ---------- Photos : s'affichent seulement si le fichier existe ---------- */
   $$('img[data-ph]').forEach(i => {
     i.addEventListener('load', () => i.classList.add('ok'));
@@ -125,6 +145,7 @@
     nav.classList.toggle('hide', !root.classList.contains('menu-open') && y > last && y > 500);
     last = y; tick = false;
     sliceTo(Math.min(1, y / (innerHeight * .6)));
+    biteTo();
   };
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
