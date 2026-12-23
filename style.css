@@ -258,16 +258,6 @@ body.sub .cats{top:0}
 .cat-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:clamp(1.2rem,2.5vw,2rem);padding-bottom:.9rem;border-bottom:2px solid var(--vert-f)}
 .cat-head p{color:var(--vert);font-size:.92rem}
 .pz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2vw,1.8rem)}
-.pz{background:var(--papier);border:2px solid rgba(107,127,75,.12);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
-.pz:hover{transform:translateY(-6px);box-shadow:0 26px 40px -26px rgba(107,127,75,.55)}
-.pz .slot{aspect-ratio:4/3}
-.pz-body{padding:1.15rem 1.3rem 1.4rem;display:grid;gap:.5rem;align-content:start;flex:1}
-.pz-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
-.pz h3{font-weight:700;text-transform:uppercase;font-size:clamp(1.1rem,1.6vw,1.35rem);letter-spacing:.015em;line-height:1.15;color:var(--vert-f)}
-.pz .pr{font-weight:700;font-size:1.3rem;color:var(--tomate);white-space:nowrap}
-.pz .pr small{font-size:.7em;margin-left:.1em}
-.pz .compo{font-size:.92rem;color:var(--vert);line-height:1.5}
-.pz .compo.vide,.pz-feature .vide{font-style:italic;opacity:.6}
 .note{margin-top:clamp(2rem,4vw,3rem);font-size:.85rem;color:var(--vert);max-width:62ch;line-height:1.6}
 
 /* ---------- En images ---------- */
@@ -354,7 +344,6 @@ html.anim .hero-pizza>div{animation:pz 1.9s var(--ease) .15s both}
   .horaires li{flex-direction:column;align-items:flex-start;gap:.15rem}
   .horaires li.ferme{flex-direction:row;align-items:baseline}
   .pz-grid{grid-template-columns:1fr}
-  .pz .slot{aspect-ratio:16/10}
   .gal-grid{grid-template-columns:repeat(2,1fr)}
   .gt.a,.gt.g{grid-column:span 2;aspect-ratio:16/11}
   .gt.b,.gt.f,.gt.c,.gt.d,.gt.e{grid-column:span 1;aspect-ratio:1/1}
@@ -391,10 +380,24 @@ html.anim .hero-pizza>div{animation:pz 1.9s var(--ease) .15s both}
 .slice{position:absolute;inset:0;will-change:transform}
 
 /* ---------- Icônes de pizzas ---------- */
-.pz-id{display:flex;align-items:center;gap:.7rem;min-width:0}
-.pz-ico{flex:none;width:42px;height:42px;display:block}
 .pz-ico svg{width:100%;height:100%}
 /* ---------- La part croquée ---------- */
 
 
 @media(min-width:1101px) and (max-height:800px){.hero{--lw:min(46vw,56vh);padding-top:5rem}.hero-txt{margin-top:.6rem}.hero-cta{margin-top:1.3rem}}
+
+/* Carte : cartes sans photo, lisibles d'un coup d'œil */
+.cat-sec+.cat-sec{margin-top:clamp(3.2rem,7vw,5.5rem)}
+.pz-grid{grid-template-columns:repeat(2,1fr)}
+.pz{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:1rem 1.2rem;background:var(--papier);border:2px solid rgba(107,127,75,.12);border-radius:22px;padding:1.3rem 1.5rem;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.pz:hover{transform:translateY(-3px);box-shadow:0 22px 36px -26px rgba(107,127,75,.55)}
+.pz-ico{width:60px;height:60px;padding:11px;border-radius:50%;background:var(--creme);border:1.5px solid rgba(107,127,75,.2);display:block}
+.pz-ico svg{width:100%;height:100%;display:block}
+.pz-main{min-width:0}
+.pz-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.pz h3{font-weight:700;text-transform:uppercase;font-size:clamp(1.15rem,1.7vw,1.4rem);letter-spacing:.02em;line-height:1.2;color:var(--vert-f)}
+.pz .pr{font-weight:700;font-size:1.4rem;color:var(--tomate);white-space:nowrap}
+.pz .pr small{font-size:.7em;margin-left:.1em}
+.pzi{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem;list-style:none;padding:0}
+.pzi li{font-size:.84rem;font-weight:500;line-height:1;padding:.42rem .75rem;border-radius:999px;background:rgba(107,127,75,.11);color:var(--vert-f)}
+@media(max-width:620px){.pz-grid{grid-template-columns:1fr;gap:.8rem}.pz{padding:1rem 1.1rem;gap:.8rem .9rem;border-radius:18px}.pz-ico{width:48px;height:48px;padding:9px}.pzi li{font-size:.8rem;padding:.4rem .65rem}}
