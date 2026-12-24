@@ -452,3 +452,6 @@ html.anim .hero-pizza>div{animation:pz 1.9s var(--ease) .15s both}
 
 @media(max-width:860px){.card-vis.two-vis{aspect-ratio:16/9;max-width:100%;border-radius:22px}.card-vis.two-vis .script{font-size:clamp(1.8rem,8vw,2.6rem)}.two{gap:1.4rem}.two .h2{margin:.2rem 0 .7rem}}
 .pz:not(:has(.compo)){align-items:center}.pz:not(:has(.compo)) .pz-main{align-self:center}.pz:not(:has(.compo)) .pz-top{margin:0}
+
+.pz-ico{width:38px;height:38px;padding:0;background:none;border:0;border-radius:0;flex:none}
+@media(max-width:620px){.pz-ico{width:34px;height:34px;padding:0}}
