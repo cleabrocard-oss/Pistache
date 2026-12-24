@@ -79,12 +79,10 @@ body.home #nav.show-logo .logo,body.home.menu-open #nav .logo{opacity:1;pointer-
 #mm{position:fixed;inset:0;z-index:90;background:var(--vert-f);color:var(--creme);display:flex;flex-direction:column;justify-content:center;padding:5.5rem var(--pad) 2rem;clip-path:circle(0 at calc(100% - 3rem) 2.6rem);visibility:hidden;overflow-y:auto;transition:clip-path .8s var(--ease),visibility 0s .8s}
 .menu-open #mm{clip-path:circle(150% at calc(100% - 3rem) 2.6rem);visibility:visible;transition:clip-path .8s var(--ease),visibility 0s}
 .menu-open{overflow:hidden}
-#mm ul{display:grid;gap:.5rem}
-#mm a.big{display:flex;align-items:center;justify-content:space-between;font-weight:700;text-transform:uppercase;font-size:clamp(1.25rem,5.6vw,1.8rem);line-height:1.2;letter-spacing:.03em;overflow:hidden;padding:.95rem 1.2rem;border-radius:16px;background:rgba(245,235,221,.07)}
-#mm a.big::after{content:"→";font-size:1.1em;opacity:.55}
+#mm ul{display:grid;gap:.2rem;justify-items:start}
+#mm a.big{display:block;font-weight:700;text-transform:uppercase;font-size:clamp(1.5rem,6.6vw,2.2rem);line-height:1.2;letter-spacing:.02em;overflow:hidden;padding:.3rem 0}
 #mm a.big span{display:block;transform:translateY(110%);transition:transform .7s var(--ease)}
-#mm a.big[aria-current]{background:var(--tomate)}
-#mm a.big[aria-current]::after{opacity:1}
+#mm a.big[aria-current] span{background:var(--tomate);padding:.1rem .8rem;border-radius:999px;margin-left:-.8rem}
 .menu-open #mm a.big span{transform:none}
 .menu-open #mm li:nth-child(1) span{transition-delay:.2s}.menu-open #mm li:nth-child(2) span{transition-delay:.26s}.menu-open #mm li:nth-child(3) span{transition-delay:.32s}.menu-open #mm li:nth-child(4) span{transition-delay:.38s}.menu-open #mm li:nth-child(5) span{transition-delay:.44s}
 #mm .mm-cta{display:grid;gap:.7rem;margin-top:1.8rem}
@@ -440,3 +438,6 @@ html.anim .hero-pizza>div{animation:pz 1.9s var(--ease) .15s both}
 @media(max-width:700px){.pg-deco{top:auto;bottom:calc(clamp(54px,8vw,110px)*-.35);right:-34px;width:190px;transform:rotate(-12deg)}}
 @media(max-width:700px){.mix .ing p{display:none}.pg-deco{width:170px;bottom:calc(clamp(54px,8vw,110px)*-.5);right:-26px}}
 @media(max-width:700px){.pg-deco{width:150px;bottom:calc(clamp(54px,8vw,110px)*-.8);right:-20px}.pg-vert{padding-bottom:calc(clamp(54px,8vw,110px) + 1rem)}}
+
+.chef-s{padding-top:0}
+@media(max-width:700px){.chef-s .chef-ph{max-width:210px}.chef{gap:1.4rem}}
