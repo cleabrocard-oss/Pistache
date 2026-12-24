@@ -126,22 +126,23 @@
 
   /* ---------- Navigation : fond au défilement, masquée en descendant ---------- */
   let last = 0, tick = false;
+  const navSecs = $$('[data-nav]');
   const onScroll = () => {
     if (root.classList.contains('menu-open')) { tick = false; return; }
     const y = scrollY;
     nav.classList.toggle('solid', y > 40);
-    nav.classList.toggle('show-logo', y > innerHeight * .8);
+    const lh = $('.lg-hero');
+    nav.classList.toggle('show-logo', lh ? lh.getBoundingClientRect().bottom < 64 : y > innerHeight * .8);
+    const ny = nav.offsetHeight / 2;
+    for (const s of navSecs) { const r = s.getBoundingClientRect(); if (r.top <= ny && r.bottom > ny) { nav.dataset.theme = s.dataset.nav; break; } }
     last = y; tick = false;
     sliceTo(Math.min(1, y / (innerHeight * .6)));
   };
+  addEventListener('resize', () => onScroll());
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
   if ('IntersectionObserver' in window) {
-    /* thème de la barre selon la section visible */
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) nav.dataset.theme = e.target.dataset.nav; }), { rootMargin: '-40px 0px -92% 0px' });
-    $$('[data-nav]').forEach(s => io.observe(s));
-
     /* apparitions discrètes */
     if (anim) {
       const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
