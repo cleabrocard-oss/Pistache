@@ -62,7 +62,7 @@ svg,img{display:block;max-width:100%}
 #nav[data-theme="light"] .logo .v{display:block}
 .menu-open #nav .logo .c{display:block!important}.menu-open #nav .logo .v{display:none!important}
 body.home #nav .logo{opacity:0;pointer-events:none;transition:opacity .5s}
-body.home #nav.show-logo .logo,body.home.menu-open #nav .logo{opacity:1;pointer-events:auto}
+body.home #nav.show-logo .logo,html.menu-open body.home #nav .logo{opacity:1;pointer-events:auto}
 #nav ul{display:flex;gap:.25rem;align-items:center}
 #nav ul a{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;position:relative;padding:.62rem 1rem;border-radius:999px;display:block;white-space:nowrap;transition:background .35s,color .35s}
 #nav ul a:not([aria-current]):hover{background:rgba(245,235,221,.16)}
