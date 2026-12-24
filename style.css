@@ -203,11 +203,11 @@ html#mm ul{display:grid;gap:.2rem;justify-items:start}
 .two.rev .two-vis{order:-1}
 .two .h2{margin:.9rem 0 1.3rem}
 .two .txt+.txt{margin-top:1rem}
-.card-vis{position:relative;aspect-ratio:1;border-radius:28px;overflow:hidden;background:var(--vert);display:grid;place-items:center;max-width:520px;width:100%;margin-inline:auto}
+.card-vis{position:relative;aspect-ratio:1;border-radius:28px;overflow:hidden;background:var(--vert);display:grid;place-items:center;max-width:440px;width:100%;margin-inline:auto}
 .card-vis .dm{position:absolute;inset:0;background:conic-gradient(rgba(255,255,255,.12) 25%,transparent 0 50%,rgba(255,255,255,.12) 0 75%,transparent 0) 0 0/20% 20%}
 .card-vis .script{position:relative;font-size:clamp(2rem,5vw,3.4rem);color:var(--creme);transform:rotate(-4deg);text-align:center;padding:1rem}
 .philo{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2vw,1.8rem);margin-top:clamp(2rem,4vw,3rem)}
-.philo div{padding-top:1.1rem;border-top:3px solid var(--tomate)}
+.philo div{padding-top:0}.philo div::before{content:"";display:block;height:12px;margin-bottom:1rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='12' viewBox='0 0 36 12'%3E%3Cpath d='M0 6Q9 -1 18 6T36 6' fill='none' stroke='%23C44E35' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center/36px 12px}
 .philo h3{margin-bottom:.5rem}
 .philo p{color:var(--vert);line-height:1.65}
 .steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,2vw,2rem);margin-top:clamp(2rem,5vw,4rem)}
@@ -449,3 +449,5 @@ html.anim .hero-pizza>div{animation:pz 1.9s var(--ease) .15s both}
 
 .burger,#mm a,.cats a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .box-i .mail{display:block;margin-top:.5rem;font-weight:500;color:var(--vert);text-decoration:underline;text-underline-offset:3px;word-break:break-all}
+
+@media(max-width:860px){.card-vis.two-vis{aspect-ratio:16/9;max-width:100%;border-radius:22px}.card-vis.two-vis .script{font-size:clamp(1.8rem,8vw,2.6rem)}.two{gap:1.4rem}.two .h2{margin:.2rem 0 .7rem}}
