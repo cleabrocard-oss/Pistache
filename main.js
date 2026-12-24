@@ -111,7 +111,14 @@
 
   /* ---------- Menu mobile ---------- */
   const nav = $('#nav'), burger = $('#burger');
-  const setMenu = v => { root.classList.toggle('menu-open', v); burger.setAttribute('aria-expanded', v); burger.setAttribute('aria-label', v ? 'Fermer le menu' : 'Ouvrir le menu'); };
+  let lockY = 0;
+  const setMenu = v => {
+    if (v === root.classList.contains('menu-open')) return;
+    if (v) { lockY = scrollY; document.body.style.cssText = 'position:fixed;left:0;right:0;width:100%;top:-' + lockY + 'px'; }
+    else { document.body.style.cssText = ''; root.style.scrollBehavior = 'auto'; scrollTo(0, lockY); root.style.scrollBehavior = ''; }
+    root.classList.toggle('menu-open', v);
+    burger.setAttribute('aria-expanded', v); burger.setAttribute('aria-label', v ? 'Fermer le menu' : 'Ouvrir le menu');
+  };
   burger.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')));
   $$('#mm a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
@@ -120,10 +127,10 @@
   /* ---------- Navigation : fond au défilement, masquée en descendant ---------- */
   let last = 0, tick = false;
   const onScroll = () => {
+    if (root.classList.contains('menu-open')) { tick = false; return; }
     const y = scrollY;
     nav.classList.toggle('solid', y > 40);
     nav.classList.toggle('show-logo', y > innerHeight * .8);
-    nav.classList.toggle('hide', !root.classList.contains('menu-open') && y > last && y > 500);
     last = y; tick = false;
     sliceTo(Math.min(1, y / (innerHeight * .6)));
   };
